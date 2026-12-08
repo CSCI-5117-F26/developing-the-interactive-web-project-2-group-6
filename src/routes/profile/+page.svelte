@@ -4,71 +4,56 @@
 	let { data }: PageProps = $props();
 </script>
 
-<div class="profile">
-	<header class="profile-header">
-		<img class="avatar" src={data.user.avatarUrl ?? '/images/defaultpfp.svg'} />
+<main class="mx-auto flex max-w-md flex-col gap-4 p-4 text-main-900">
+	<header class="flex items-center gap-4">
+		<img
+			class="size-20 rounded-full border-main-200 object-cover shadow-sm"
+			src={data.user.avatarUrl ?? '/images/defaultpfp.svg'}
+			alt="{data.user.name}'s avatar"
+		/>
 		<div>
-			<p class="username">{data.user.name ?? 'Sign in'}</p>
-			{#if data.user.email}<p class="email">{data.user.email}</p>{/if}
+			<p class="text-base font-bold">{data.user.name}</p>
+			<p class="text-sm text-main-500">{data.user.email}</p>
 		</div>
 	</header>
 
-	<ul class="settings">
-		<li>
-			<span>Location</span>
-			<select class="value" value={data.settings.location}>
-				<option value="US">United States</option>
-				<option value="MX">Mexico</option>
-				<option value="CA">Canada</option>
-			</select>
-		</li>
-
-		<li>
-			<span>Climate</span>
-			<select class="value" value={data.settings.climate}>
-				<option value="temperate">Temperate</option>
-				<option value="dry">Dry</option>
-				<option value="continental">Continental</option>
-			</select>
-		</li>
-
-		<li>
-			<label class="row">
-				<span>Appearance</span>
-				<select class="value" value={data.settings.appearance}>
-					<option value="light">Light</option>
-					<option value="dark">Dark</option>
+	<div class="flex flex-col divide-y divide-main-100 overflow-hidden rounded-xl bg-white shadow-sm">
+		{#each data.selects as { key, label, options }}
+			<label class="flex items-center justify-between p-4">
+				{label}
+				<select
+					class="rounded-md bg-transparent text-right text-main-500"
+					value={data.settings[key]}
+				>
+					{#each Object.entries(options) as [value, text]}
+						<option {value}>{text}</option>
+					{/each}
 				</select>
 			</label>
-		</li>
+		{/each}
 
-		<li>
-			<label class="row">
-				<span>Notifications</span>
-				<input type="checkbox" role="switch" checked={data.settings.notifications} />
-			</label>
-		</li>
-	</ul>
+		<label class="flex items-center justify-between p-4 transition-colors">
+			Notifications
+			<!-- https://www.material-tailwind.com/docs/html/switch -->
+			<div class="relative inline-block h-5 w-11">
+				<input
+					checked
+					id="switch-component"
+					type="checkbox"
+					class="peer h-5 w-11 cursor-pointer appearance-none rounded-full bg-slate-100 transition-colors duration-300 checked:bg-slate-800"
+				/>
+				<label
+					for="switch-component"
+					class="absolute top-0 left-0 h-5 w-5 cursor-pointer rounded-full border border-slate-300 bg-white shadow-sm transition-transform duration-300 peer-checked:translate-x-6 peer-checked:border-slate-800"
+				>
+				</label>
+			</div>
+		</label>
+	</div>
 
-	<button class="logout" type="button">Log Out</button>
-</div>
-
-<style>
-	.profile {
-		min-height: 100dvh;
-		padding: 1rem;
-		padding-bottom: calc(1rem + env(safe-area-inset-bottom));
-		display: flex;
-		flex-direction: column;
-		gap: 1.5rem;
-		max-width: 40rem;
-		margin-inline: auto;
-	}
-
-	.profile-header {
-		display: flex;
-		align-items: center;
-		gap: 1rem;
-		padding-top: env(safe-area-inset-top);
-	}
-</style>
+	<div class="flex justify-end">
+		<button class="rounded-xl bg-white p-4 px-2.5 shadow-sm active:translate-y-0.5">
+			Log Out
+		</button>
+	</div>
+</main>
