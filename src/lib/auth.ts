@@ -1,17 +1,25 @@
-import { betterAuth } from "better-auth";
-import { mongodbAdapter } from "better-auth/adapters/mongodb";
-import { MongoClient } from "mongodb";
+import { betterAuth } from 'better-auth';
+import { mongodbAdapter } from 'better-auth/adapters/mongodb';
+import mongoose from 'mongoose';
+import { connectDB } from '#lib/server/db';
+import {
+  BETTER_AUTH_SECRET,
+  BETTER_AUTH_URL,
+  GITHUB_CLIENT_ID,
+  GITHUB_CLIENT_SECRET
+} from '$app/env/private';
 
-const client = new MongoClient(process.env.DATABASE_URL!);
-const db = client.db();
+await connectDB();
+const db = mongoose.connection.getClient().db();
 
 export const auth = betterAuth({
   database: mongodbAdapter(db),
-  baseURL: "http://localhost:3000/",
+  baseURL: BETTER_AUTH_URL,
+  secret: BETTER_AUTH_SECRET,
   socialProviders: {
     github: {
-      clientId: process.env.GITHUB_CLIENT_ID!,
-      clientSecret: process.env.GITHUB_CLIENT_SECRET!,
-    },
-  },
+      clientId: GITHUB_CLIENT_ID as string,
+      clientSecret: GITHUB_CLIENT_SECRET as string,
+    }
+  }
 });
