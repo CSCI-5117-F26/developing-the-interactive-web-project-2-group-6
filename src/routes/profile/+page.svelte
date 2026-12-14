@@ -1,7 +1,18 @@
 <script lang="ts">
+	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
+	import { authClient } from '#lib/auth-client.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
+
+	let signingOut = $state(false);
+
+	async function logOut() {
+		signingOut = true;
+		await authClient.signOut();
+		await goto(resolve('/login'), { refreshAll: true });
+	}
 </script>
 
 <main class="mx-auto flex max-w-md flex-col gap-4 p-4 text-main-900">
@@ -18,14 +29,14 @@
 	</header>
 
 	<div class="flex flex-col divide-y divide-main-100 overflow-hidden rounded-xl bg-white shadow-sm">
-		{#each data.selects as { key, label, options }}
+		{#each data.selects as { key, label, options } (key)}
 			<label class="flex items-center justify-between p-4">
 				{label}
 				<select
 					class="rounded-md bg-transparent text-right text-main-500"
 					value={data.settings[key]}
 				>
-					{#each Object.entries(options) as [value, text]}
+					{#each Object.entries(options) as [value, text] (value)}
 						<option {value}>{text}</option>
 					{/each}
 				</select>
@@ -52,8 +63,13 @@
 	</div>
 
 	<div class="flex justify-end">
-		<button class="rounded-xl bg-white p-4 px-2.5 shadow-sm active:translate-y-0.5">
-			Log Out
+		<button
+			type="button"
+			onclick={logOut}
+			disabled={signingOut}
+			class="cursor-pointer rounded-xl bg-white p-4 px-2.5 shadow-sm active:translate-y-0.5 disabled:cursor-wait disabled:opacity-70"
+		>
+			{signingOut ? 'Logging out…' : 'Log Out'}
 		</button>
 	</div>
 </main>

@@ -1,11 +1,12 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	const plantsNeedingWater = 3;
 
-	const quickLinks = [
-		{ label: 'Manage Plants', href: '/plants/1' },
-		{ label: 'Add Plant', href: '/plants/new' },
-		{ label: 'To-do List', href: '/todo' },
-		{ label: 'Profile', href: '/profile' }
+	const quickLinks: { label: string; href: string }[] = [
+		{ label: 'Manage Plants', href: resolve('/plants/[id]', { id: '1' }) },
+		{ label: 'Add Plant', href: resolve('/plants/[id]', { id: 'new' }) },
+		{ label: 'To-do List', href: resolve('/todo') },
+		{ label: 'Profile', href: resolve('/profile') }
 	];
 </script>
 
@@ -30,7 +31,7 @@
 			</div>
 
 			<a
-				href="/todo"
+				href={resolve('/todo')}
 				class="flex items-center justify-center gap-2 rounded-xl bg-green-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-green-700 active:translate-y-0.5"
 			>
 				<span>View To-do List</span>
@@ -43,7 +44,7 @@
 		<h2 class="text-lg font-bold text-green-900">Quick Links</h2>
 
 		<div class="grid grid-cols-2 gap-3">
-			{#each quickLinks as link}
+			{#each quickLinks as link (link.label)}
 				<a
 					href={link.href}
 					class="flex min-h-20 items-center justify-center rounded-xl bg-white p-4 text-center text-sm font-semibold text-green-900 shadow-sm transition hover:bg-green-50 active:translate-y-0.5"
