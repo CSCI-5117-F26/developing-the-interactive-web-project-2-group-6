@@ -44,3 +44,22 @@
         node.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'center' });
     }
 </script>
+
+<main class="mx-auto flex max-w-md flex-col gap-4 p-4 text-green-950">
+    <header class="flex items-center justify-between">
+
+    </header>
+    <form
+        method="POST"
+        class="flex flex-col gap-4"
+        use:enhance={() => {
+            submitting = true;
+            return async ({ update }) => {
+                await update({ reset: false });
+                submitting = false;
+            };
+        }}
+    >
+    
+    </form>
+</main>
