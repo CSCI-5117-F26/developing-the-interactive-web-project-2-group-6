@@ -63,10 +63,14 @@ export const actions: Actions = {
         imageUrl,
         lightRequirement: light as Light,
         wateringSchedule: {
-
+            frequencyDays: wateringDays!,
+            lastWateredAt: null,
+            nextWateringAt: addDays(now, wateringDays!)
         },
         fertilizerSchedule: {
-
+            frequencyDays: fertilizerDays!,
+            lastFertilizedAt: null,
+            nextFertilizingAt: addDays(now, fertilizerDays!)
         }
     });
 
