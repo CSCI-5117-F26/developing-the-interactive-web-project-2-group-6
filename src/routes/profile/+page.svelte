@@ -19,7 +19,7 @@
 	<header class="flex items-center gap-4">
 		<img
 			class="size-20 rounded-full border-main-200 object-cover shadow-sm"
-			src={data.user.avatarUrl ?? '/images/defaultpfp.svg'}
+			src={data.user.image ?? ''}
 			alt="{data.user.name}'s avatar"
 		/>
 		<div>

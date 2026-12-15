@@ -2,11 +2,11 @@
 	import { resolve } from '$app/paths';
 	const plantsNeedingWater = 3;
 
-	const quickLinks: { label: string; href: string }[] = [
-		{ label: 'Manage Plants', href: resolve('/plants/[id]', { id: '1' }) },
-		{ label: 'Add Plant', href: resolve('/plants/[id]', { id: 'new' }) },
-		{ label: 'To-do List', href: resolve('/todo') },
-		{ label: 'Profile', href: resolve('/profile') }
+	const quickLinks = [
+		{ label: 'Manage Plants', href: '/plants/1' },
+		{ label: 'Add Plant', href: '/plants/new' },
+		{ label: 'To-do List', href: '/todo' },
+		{ label: 'Profile', href: '/profile' }
 	];
 </script>
 
@@ -31,7 +31,7 @@
 			</div>
 
 			<a
-				href={resolve('/todo')}
+				href="/todo"
 				class="flex items-center justify-center gap-2 rounded-xl bg-green-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-green-700 active:translate-y-0.5"
 			>
 				<span>View To-do List</span>

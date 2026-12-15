@@ -1,11 +1,8 @@
+import { requireLogin } from '#lib/auth.js';
 import type { PageLoad } from './$types';
 
 export const load: PageLoad = () => {
-  const user = {
-    name: 'John04',
-    email: 'johndoe@gmail.com',
-    avatarUrl: null as string | null,
-  };
+  const user = requireLogin()
   const settings = {
     location: 'US',
     climate: 'continental',
