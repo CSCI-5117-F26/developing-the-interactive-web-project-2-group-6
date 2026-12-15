@@ -24,4 +24,8 @@ export const load: PageServerLoad = () => {
     requireLogin();
 };
 
-export const actions: Actions ={};
+export const actions: Actions = {
+    default: async ({ request }) => {};
+
+    const errors: Record<string, string> = {};
+};
