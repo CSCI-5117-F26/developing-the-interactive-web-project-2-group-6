@@ -8,3 +8,11 @@ type Light = (typeof LIGHT_VALUES)[number];
 
 const MAX_NAME_LENGTH = 60;
 const MAX_DAYS = 365;
+
+function addDays(date: Date, days: number) {}
+
+function parseDays(value: FormDataEntryValue | null): number | null {}
+
+export const load: PageServerLoad = () => {};
+
+export const actions: Actions ={};
