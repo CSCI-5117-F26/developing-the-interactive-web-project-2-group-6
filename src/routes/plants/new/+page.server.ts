@@ -3,3 +3,8 @@ import type { Actions, PageServerLoad } from './$types';
 import { Plant } from '#lib/server/models/plant';
 import { requireLogin } from '#lib/auth';
 
+const LIGHT_VALUES = ['bright_direct', 'bright_indirect', 'indirect', 'low_light'] as const;
+type Light = (typeof LIGHT_VALUES)[number];
+
+const MAX_NAME_LENGTH = 60;
+const MAX_DAYS = 365;
