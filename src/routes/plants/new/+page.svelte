@@ -136,3 +136,50 @@
         </button>
     </form>
 </main>
+
+{#if picker}
+    <div class="fixed inset-0 z-50 flex items-end justify-center bg-black/40">
+        <button
+            type="button"
+            aria-label="Close picker"
+            class="absolute inset-0 cursor-default"
+            onclick={() => (picker = null)}
+        ></button>
+
+        <div class="relative w-full max-w-md rounded-t-2xl bg-white p-4 shadow-xl">
+            <div class="mb-2 flex items-center justify-between">
+                <h2 class="text-base font-bold text-green-900">
+                    {picker === 'watering' ? 'Watering schedule' : 'Fertilizer schedule'}
+                </h2>
+                <button
+                    type="button"
+                    onclick={() => (picker = null)}
+                    class="cursor-pointer text-sm font-medium text-green-700"
+                >
+                    Cancel
+                </button>
+            </div>
+
+            <div
+                role="listbox"
+                use:scrollToSelected
+                class="flex h-56 snap-y snap-mandatory flex-col overflow-y-auto rounded-xl bg-green-50"
+            >
+                {#each pickerOptions as days (days)}
+                    <button
+                        type="button"
+                        role="option"
+                        aria-selected={days === pickerValue}
+                        onclick={() => choose(days)}
+                        class="shrink-0 snap-center cursor-pointer px-4 py-3 text-center text-sm {days ===
+                        pickerValue
+                            ? 'font-bold text-green-900'
+                            : 'text-green-700/70'}"
+                    >
+                        {frequencyLabel(days)}
+                    </button>
+                {/each}
+            </div>
+        </div>
+    </div>
+{/if}
