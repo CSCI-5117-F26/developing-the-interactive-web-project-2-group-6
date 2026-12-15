@@ -15,8 +15,13 @@ function addDays(date: Date, days: number) {
     return d;
 }
 
-function parseDays(value: FormDataEntryValue | null): number | null {}
+function parseDays(value: FormDataEntryValue | null): number | null {
+    const n = Number(value);
+    return Number.isInteger(n) && n >= 1 && n <= MAX_DAYS ? n : null;
+}
 
-export const load: PageServerLoad = () => {};
+export const load: PageServerLoad = () => {
+    requireLogin();
+};
 
 export const actions: Actions ={};
