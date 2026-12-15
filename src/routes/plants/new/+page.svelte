@@ -94,7 +94,18 @@
         </section>
 
         <section class="flex flex-col gap-1">
-            waterfrequency
+            <input type="hidden" name="wateringFrequencyDays" value={wateringDays} />
+            <button
+                type="button"
+                onclick={() => (picker = 'watering')}
+                class="flex w-full cursor-pointer items-center justify-between rounded-xl bg-white px-4 py-3 text-left text-sm shadow-sm active:translate-y-0.5"
+            >
+                <span class="text-green-900">Watering schedule</span>
+                <span class="font-medium text-green-700">{frequencyLabel(wateringDays)}</span>
+            </button>
+            {#if form?.errors?.watering}
+                <p class="px-1 text-xs text-red-600">{form.errors.watering}</p>
+            {/if}
         </section>
 
         <section class="flex flex-col gap-1">
