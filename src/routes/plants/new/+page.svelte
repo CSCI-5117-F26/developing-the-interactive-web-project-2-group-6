@@ -19,6 +19,17 @@
         return `Every ${days} days`;
     }
 
+    const wateringOptions = Array.from({ length: 30 }, (_, i) => i + 1);
+    const fertilizerOptions = Array.from({ length: 90 }, (_, i) => i + 1);
+
+    let name = $state(form?.values?.name ?? '');
+    // Set photo here
+    let imageUrl = $state(form?.values?.imageUrl ?? '');
+    let light = $state(form?.values?.lightRequirement || 'bright_direct');
+    let wateringDays = $state(Number(form?.values?.wateringFrequencyDays) || 3);
+    let fertilizerDays = $state(Number(form?.values?.fertilizerFrequencyDays) || 7);
+    let submitting = $state(false);
+
     function choose(days: number) {}
 
     function scrollToSelected(node: HTMLElement) {}
