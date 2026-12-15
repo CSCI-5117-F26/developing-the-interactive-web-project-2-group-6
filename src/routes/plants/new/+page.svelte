@@ -76,5 +76,21 @@
                 <span class="text-sm">Photo coming soon</span>
             {/if}
         </div>
+
+        <section class="flex flex-col gap-1">
+            <input
+                type="text"
+                name="name"
+                bind:value={name}
+                placeholder="Name your plant"
+                maxlength="60"
+                required
+                aria-invalid={form?.errors?.name ? 'true' : undefined}
+                class="w-full rounded-xl bg-white px-4 py-3 text-sm text-green-900 shadow-sm outline-none placeholder:text-green-600/70 focus:ring-2 focus:ring-green-500"
+            />
+            {#if form?.errors?.name}
+                <p class="px-1 text-xs text-red-600">{form.errors.name}</p>
+            {/if}
+        </section>
     </form>
 </main>
