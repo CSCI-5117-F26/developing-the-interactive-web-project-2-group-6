@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	const plantsNeedingWater = 3;
 
 	const quickLinks = [
@@ -43,7 +44,7 @@
 		<h2 class="text-lg font-bold text-green-900">Quick Links</h2>
 
 		<div class="grid grid-cols-2 gap-3">
-			{#each quickLinks as link}
+			{#each quickLinks as link (link.label)}
 				<a
 					href={link.href}
 					class="flex min-h-20 items-center justify-center rounded-xl bg-white p-4 text-center text-sm font-semibold text-green-900 shadow-sm transition hover:bg-green-50 active:translate-y-0.5"

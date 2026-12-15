@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	let wateredToday = $state(false);
 
 	const plant = {
@@ -20,7 +21,7 @@
 <main class="mx-auto flex max-w-md flex-col gap-4 p-4 text-green-950">
 	<header class="flex items-center justify-between">
 		<a
-			href="/"
+			href={resolve('/')}
 			aria-label="Go back"
 			class="flex size-9 items-center justify-center rounded-xl bg-white text-lg font-bold text-green-900 shadow-sm active:translate-y-0.5"
 		>
