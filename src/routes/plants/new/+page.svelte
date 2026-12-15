@@ -109,7 +109,18 @@
         </section>
 
         <section class="flex flex-col gap-1">
-            fertfreqency
+            <input type="hidden" name="fertilizerFrequencyDays" value={fertilizerDays} />
+            <button
+                type="button"
+                onclick={() => (picker = 'fertilizer')}
+                class="flex w-full cursor-pointer items-center justify-between rounded-xl bg-white px-4 py-3 text-left text-sm shadow-sm active:translate-y-0.5"
+            >
+                <span class="text-green-900">Fertilizer schedule</span>
+                <span class="font-medium text-green-700">{frequencyLabel(fertilizerDays)}</span>
+            </button>
+            {#if form?.errors?.fertilizer}
+                <p class="px-1 text-xs text-red-600">{form.errors.fertilizer}</p>
+            {/if}
         </section>
 
         <fieldset class="flex flex-col gap-2">
