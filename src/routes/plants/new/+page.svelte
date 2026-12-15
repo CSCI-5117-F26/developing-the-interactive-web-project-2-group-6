@@ -52,7 +52,7 @@
             aria-label="Go back"
             class="flex size-9 items-center justify-center rounded-xl bg-white text-lg font-bold text-green-900 shadow-sm active:translate-y-0.5"
         >
-            &lsaquo; <!--Back arrow-->
+            &lsaquo;
         </a>
         <h1 class="text-base font-bold text-green-900">Add a new plant</h1>
         <span class="size-9"></span>
@@ -68,6 +68,13 @@
             };
         }}
     >
-
+        <input type="hidden" name="imageUrl" value={imageUrl} />
+        <div class="flex h-52 flex-col items-center justify-center gap-1 overflow-hidden rounded-xl bg-white text-green-700 shadow-sm">
+            {#if imageUrl}
+                <img src={imageUrl} alt="Plant preview" class="h-full w-full object-cover" />
+            {:else}
+                <span class="text-sm">Photo coming soon</span>
+            {/if}
+        </div>
     </form>
 </main>
