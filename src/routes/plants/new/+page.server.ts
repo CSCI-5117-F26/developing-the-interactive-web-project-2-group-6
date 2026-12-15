@@ -54,5 +54,22 @@ export const actions: Actions = {
     if (Object.keys(errors).length > 0) {
         return fail(400, { errors, values });
     }
+
+    const now = new Date();
+
+    const plant = await Plant.create({
+        userId: user.id,
+        name,
+        imageUrl,
+        lightRequirement: light as Light,
+        wateringSchedule: {
+
+        },
+        fertilizerSchedule: {
+
+        }
+    });
+
+    redirect(303, '/plants/${plant._id.toString()}');
     }
 };
