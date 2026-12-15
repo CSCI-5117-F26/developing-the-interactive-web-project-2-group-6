@@ -47,7 +47,15 @@
 
 <main class="mx-auto flex max-w-md flex-col gap-4 p-4 text-green-950">
     <header class="flex items-center justify-between">
-
+        <a
+            href="/"
+            aria-label="Go back"
+            class="flex size-9 items-center justify-center rounded-xl bg-white text-lg font-bold text-green-900 shadow-sm active:translate-y-0.5"
+        >
+            &lsaquo; <!--Back arrow-->
+        </a>
+        <h1 class="text-base font-bold text-green-900">Add a new plant</h1>
+        <span class="size-9"></span>
     </header>
     <form
         method="POST"
@@ -60,6 +68,6 @@
             };
         }}
     >
-    
+
     </form>
 </main>
