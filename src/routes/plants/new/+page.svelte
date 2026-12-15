@@ -124,7 +124,31 @@
         </section>
 
         <fieldset class="flex flex-col gap-2">
-            light options
+            <legend class="px-1 pb-1 text-sm font-semibold text-green-900">
+                {lightOptions.find((o) => o.value === light)?.label} light
+            </legend>
+            <div class="grid grid-cols-2 gap-2">
+                {#each lightOptions as option (option.value)}
+                    <label
+                        class="cursor-pointer rounded-xl px-3 py-2.5 text-center text-sm font-medium shadow-sm transition active:translate-y-0.5 {light ===
+                        option.value
+                            ? 'bg-green-600 text-white'
+                            : 'bg-white text-green-900 hover:bg-green-50'}"
+                    >
+                        <input
+                            type="radio"
+                            name="lightRequirement"
+                            value={option.value}
+                            bind:group={light}
+                            class="sr-only"
+                        />
+                        {option.label}
+                    </label>
+                {/each}
+            </div>
+            {#if form?.errors?.light}
+                <p class="px-1 text-xs text-red-600">{form.errors.light}</p>
+            {/if}
         </fieldset>
 
         <button
