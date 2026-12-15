@@ -34,7 +34,15 @@ export const actions: Actions = {
         const light = String(data.get('lightRequirement') ?? '');
         const wateringDays = parseDays(data.get('wateringFrequencyDays'));
         const fertilizerDays = parseDays(data.get('fertilizerFrequencyDays'));
-    };
 
+        const values = {
+            name,
+            imageUrl,
+            lightRequirement: light,
+            wateringFrequencyDays: String(data.get('wateringFrequencyDays') ?? ''),
+            fertilizerFrequencyDays: String(data.get('fertilizerFrequencyDays') ?? '')
+        };
+
+    }
     const errors: Record<string, string> = {};
 };
