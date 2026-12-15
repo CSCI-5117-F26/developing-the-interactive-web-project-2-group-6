@@ -92,5 +92,25 @@
                 <p class="px-1 text-xs text-red-600">{form.errors.name}</p>
             {/if}
         </section>
+
+        <section class="flex flex-col gap-1">
+            waterfrequency
+        </section>
+
+        <section class="flex flex-col gap-1">
+            fertfreqency
+        </section>
+
+        <fieldset class="flex flex-col gap-2">
+            light options
+        </fieldset>
+
+        <button
+            type="submit"
+            disabled={submitting}
+            class="w-full cursor-pointer rounded-xl bg-green-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-green-700 active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+            {submitting ? 'Adding...' : 'Add plant'}
+        </button>
     </form>
 </main>
