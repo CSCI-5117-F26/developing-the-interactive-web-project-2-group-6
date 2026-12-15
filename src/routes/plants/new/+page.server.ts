@@ -25,7 +25,16 @@ export const load: PageServerLoad = () => {
 };
 
 export const actions: Actions = {
-    default: async ({ request }) => {};
+    default: async ({ request }) => {
+        const user = requireLogin();
+        const data = await request.formData();
+
+        const name = String(data.get('name') ?? '').trim();
+        const imageUrl = String(data.get('imageUrl') ?? '').trim();
+        const light = String(data.get('lightRequirement') ?? '');
+        const wateringDays = parseDays(data.get('wateringFrequencyDays'));
+        const fertilizerDays = parseDays(data.get('fertilizerFrequencyDays'));
+    };
 
     const errors: Record<string, string> = {};
 };
