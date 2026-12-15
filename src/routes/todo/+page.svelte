@@ -16,21 +16,24 @@
 			name: 'Monstera',
 			frequency: 'Water every 3 days',
 			lastWatered: 'Nov 16',
-			imageUrl: 'https://images.unsplash.com/photo-1614594975525-e45190c55d0b?w=600&auto=format&fit=crop'
+			imageUrl:
+				'https://images.unsplash.com/photo-1614594975525-e45190c55d0b?w=600&auto=format&fit=crop'
 		},
 		{
 			id: 2,
 			name: 'Snake Plant',
 			frequency: 'Water every 10 days',
 			lastWatered: 'Nov 9',
-			imageUrl: 'https://images.unsplash.com/photo-1593482892290-f54927ae1bb6?w=600&auto=format&fit=crop'
+			imageUrl:
+				'https://images.unsplash.com/photo-1593482892290-f54927ae1bb6?w=600&auto=format&fit=crop'
 		},
 		{
 			id: 3,
 			name: 'Pothos',
 			frequency: 'Water every 5 days',
 			lastWatered: 'Nov 14',
-			imageUrl: 'https://images.unsplash.com/photo-1598880940371-c756e015faf1?w=600&auto=format&fit=crop'
+			imageUrl:
+				'https://images.unsplash.com/photo-1598880940371-c756e015faf1?w=600&auto=format&fit=crop'
 		}
 	]);
 
@@ -50,9 +53,16 @@
 </script>
 
 <main class="mx-auto flex max-w-md flex-col gap-4 p-4 text-green-950">
-	<header class="border-b border-green-200/70 pb-3">
-		<h1 class="text-2xl font-bold tracking-tight text-green-900">Rootine</h1>
-		<p class="text-sm text-green-700">Consistency is the key to growth!</p>
+	<header class="flex items-center justify-between">
+		<a
+			href="/"
+			aria-label="Go back"
+			class="flex size-9 items-center justify-center rounded-xl bg-white text-lg font-bold text-green-900 shadow-sm active:translate-y-0.5"
+		>
+			&lsaquo;
+		</a>
+		<h1 class="text-base font-bold text-green-900">To-do</h1>
+		<span class="size-9"></span>
 	</header>
 
 	<div>

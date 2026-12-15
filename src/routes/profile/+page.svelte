@@ -15,7 +15,18 @@
 	}
 </script>
 
-<main class="mx-auto flex max-w-md flex-col gap-4 p-4 text-main-900">
+<main class="mx-auto flex max-w-md flex-col gap-4 p-4 text-green-950">
+	<header class="flex items-center justify-between">
+		<a
+			href="/"
+			aria-label="Go back"
+			class="flex size-9 items-center justify-center rounded-xl bg-white text-lg font-bold text-green-900 shadow-sm active:translate-y-0.5"
+		>
+			&lsaquo;
+		</a>
+		<h1 class="text-base font-bold text-green-900">Profile</h1>
+		<span class="size-9"></span>
+	</header>
 	<header class="flex items-center gap-4">
 		<img
 			class="size-20 rounded-full border-main-200 object-cover shadow-sm"
@@ -23,17 +34,19 @@
 			alt="{data.user.name}'s avatar"
 		/>
 		<div>
-			<p class="text-base font-bold">{data.user.name}</p>
-			<p class="text-sm text-main-500">{data.user.email}</p>
+			<p class="text-base font-bold text-green-900">{data.user.name}</p>
+			<p class="text-sm text-green-700">{data.user.email}</p>
 		</div>
 	</header>
 
-	<div class="flex flex-col divide-y divide-main-100 overflow-hidden rounded-xl bg-white shadow-sm">
+	<div
+		class="flex flex-col divide-y divide-green-200 overflow-hidden rounded-xl bg-white shadow-sm"
+	>
 		{#each data.selects as { key, label, options } (key)}
 			<label class="flex items-center justify-between p-4">
 				{label}
 				<select
-					class="rounded-md bg-transparent text-right text-main-500"
+					class="rounded-md bg-transparent text-right text-green-700"
 					value={data.settings[key]}
 				>
 					{#each Object.entries(options) as [value, text] (value)}
@@ -67,7 +80,7 @@
 			type="button"
 			onclick={logOut}
 			disabled={signingOut}
-			class="cursor-pointer rounded-xl bg-white p-4 px-2.5 shadow-sm active:translate-y-0.5 disabled:cursor-wait disabled:opacity-70"
+			class="cursor-pointer rounded-xl bg-white p-4 px-2.5 text-green-900 shadow-sm active:translate-y-0.5 disabled:cursor-wait disabled:opacity-70"
 		>
 			{signingOut ? 'Logging out…' : 'Log Out'}
 		</button>
