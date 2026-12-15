@@ -29,8 +29,18 @@
     let wateringDays = $state(Number(form?.values?.wateringFrequencyDays) || 3);
     let fertilizerDays = $state(Number(form?.values?.fertilizerFrequencyDays) || 7);
     let submitting = $state(false);
+    
+    let picker = $state<null | 'watering' | 'fertilizer'>(null);
+    let pickerOptions = $derived(picker === 'watering' ? wateringOptions : fertilizerOptions);
+    let pickerValue = $derived(picker === 'watering' ? wateringDays : fertilizerDays);
 
-    function choose(days: number) {}
+    function choose(days: number) {
+        if (picker === 'watering') wateringDays = days;
+        else if (picker === 'fertilizer') fertilizerDays = days;
+        picker = null;
+    }
 
-    function scrollToSelected(node: HTMLElement) {}
+    function scrollToSelected(node: HTMLElement) {
+        node.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'center' });
+    }
 </script>
