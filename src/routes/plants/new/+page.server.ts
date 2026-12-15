@@ -42,7 +42,17 @@ export const actions: Actions = {
             wateringFrequencyDays: String(data.get('wateringFrequencyDays') ?? ''),
             fertilizerFrequencyDays: String(data.get('fertilizerFrequencyDays') ?? '')
         };
-
-    }
+    
     const errors: Record<string, string> = {};
+    if (!name) errors.name = 'Please name your plant.';
+    else if (name.length > MAX_NAME_LENGTH)
+        errors.name = `Name must be ${MAX_NAME_LENGTH} characters or fewer.`;
+    if (wateringDays === null) errors.watering = 'Choose a valid watering schedule.';
+    if (fertilizerDays === null) errors.fertilizer = 'Choose a valid fertilizer schedule.';
+    if (!LIGHT_VALUES.includes(light as Light)) errors.light = 'Choose a light level.';
+
+    if (Object.keys(errors).length > 0) {
+        return fail(400, { errors, values });
+    }
+    }
 };
