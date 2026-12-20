@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { enhance } from '$app/forms';
+	import { THEMES, TIMEZONES } from '#lib/settings';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { authClient } from '#lib/auth-client.ts';
@@ -42,37 +44,60 @@
 	<div
 		class="flex flex-col divide-y divide-green-200 overflow-hidden rounded-xl bg-white shadow-sm"
 	>
-		{#each data.selects as { key, label, options } (key)}
+		<form
+			method="POST"
+			use:enhance={() => {
+				return async ({ update }) => {
+					await update({ reset: false });
+				};
+			}}
+			onchange={(e) => e.currentTarget.requestSubmit()}
+			class="flex flex-col divide-y divide-green-200 overflow-hidden rounded-xl bg-white shadow-sm"
+		>
 			<label class="flex items-center justify-between p-4">
-				{label}
+				Time Zone
 				<select
-					class="rounded-md bg-transparent text-right text-green-700"
-					value={data.settings[key]}
+					name="timezone"
+					value={data.settings.timezone}
+					class="max-w-48 rounded-md bg-transparent text-right text-green-700"
 				>
-					{#each Object.entries(options) as [value, text] (value)}
-						<option {value}>{text}</option>
+					{#each TIMEZONES as tz (tz)}
+						<option value={tz}>{tz.replaceAll('_', ' ')}</option>
 					{/each}
 				</select>
 			</label>
-		{/each}
 
-		<label class="flex items-center justify-between p-4 transition-colors">
-			Notifications
-			<!-- https://www.material-tailwind.com/docs/html/switch -->
-			<div class="relative inline-block h-5 w-11">
-				<input
-					checked
-					id="switch-component"
-					type="checkbox"
-					class="peer h-5 w-11 cursor-pointer appearance-none rounded-full bg-slate-100 transition-colors duration-300 checked:bg-slate-800"
-				/>
-				<label
-					for="switch-component"
-					class="absolute top-0 left-0 h-5 w-5 cursor-pointer rounded-full border border-slate-300 bg-white shadow-sm transition-transform duration-300 peer-checked:translate-x-6 peer-checked:border-slate-800"
+			<label class="flex items-center justify-between p-4">
+				Appearance
+				<select
+					name="theme"
+					value={data.settings.theme}
+					class="rounded-md bg-transparent text-right text-green-700 capitalize"
 				>
-				</label>
-			</div>
-		</label>
+					{#each THEMES as t (t)}
+						<option value={t}>{t}</option>
+					{/each}
+				</select>
+			</label>
+
+			<label class="flex items-center justify-between p-4">
+				Notifications
+				<div class="relative inline-block h-5 w-11">
+					<input
+						checked={data.settings.notificationsEnabled}
+						name="notificationsEnabled"
+						id="switch-component"
+						type="checkbox"
+						class="peer h-5 w-11 cursor-pointer appearance-none rounded-full bg-slate-100 transition-colors duration-300 checked:bg-slate-800"
+					/>
+					<label
+						for="switch-component"
+						class="absolute top-0 left-0 h-5 w-5 cursor-pointer rounded-full border border-slate-300 bg-white shadow-sm transition-transform duration-300 peer-checked:translate-x-6 peer-checked:border-slate-800"
+					>
+					</label>
+				</div>
+			</label>
+		</form>
 	</div>
 
 	<div class="flex justify-end">
