@@ -1,12 +1,12 @@
 import mongoose, { type InferSchemaType } from 'mongoose';
+import { THEMES, DEFAULT_SETTINGS } from '#lib/settings';
 
 const userSettingsSchema = new mongoose.Schema(
 	{
-		userId: { type: String, required: true, unique: true, index: true },
-		location: { type: String, trim: true, default: '' },
-		climate: { type: String, trim: true, default: '' },
-		theme: { type: String, enum: ['light', 'dark'], default: 'light' },
-		notificationsEnabled: { type: Boolean, default: true }
+		userId: { type: String, required: true, unique: true },
+		timezone: { type: String, default: DEFAULT_SETTINGS.timezone },
+		theme: { type: String, enum: [...THEMES], default: DEFAULT_SETTINGS.theme },
+		notificationsEnabled: { type: Boolean, default: DEFAULT_SETTINGS.notificationsEnabled }
 	},
 	{ timestamps: true }
 );
