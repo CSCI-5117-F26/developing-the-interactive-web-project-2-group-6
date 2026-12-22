@@ -63,7 +63,6 @@ export const load: PageServerLoad = async () => {
 		})
 			.sort({ 'wateringSchedule.nextWateringAt': 1 })
 			.lean(),
-
 		CareLog.find({
 			userId: user.id,
 			completedAt: { $gte: start, $lt: nextStart },
@@ -79,10 +78,7 @@ export const load: PageServerLoad = async () => {
 	for (const log of todayLogs) {
 		const plantId = log.plantId.toString();
 		taskIds.add(plantId);
-
-		if (log.actionType === 'watered') {
-			wateredPlantIds.add(plantId);
-		}
+		if (log.actionType === 'watered') wateredPlantIds.add(plantId);
 	}
 
 	const queue = todayPlants.flatMap((plant) => {
@@ -103,8 +99,24 @@ export const load: PageServerLoad = async () => {
 		];
 	});
 
+	const currentPlant = queue[0];
+
+	// Find the most recent watering entry with a progress photo.
+	const latestPhoto = currentPlant
+		? await CareLog.findOne({
+			userId: user.id,
+			plantId: currentPlant.id,
+			actionType: 'watered',
+			progressPhotoUrl: { $type: 'string', $ne: '' }
+		})
+			.sort({ completedAt: -1, _id: -1 })
+			.select('progressPhotoUrl')
+			.lean()
+		: null;
+
 	return {
 		queue,
+		referenceUrl: latestPhoto?.progressPhotoUrl || currentPlant?.imageUrl || '',
 		remainingCount: todayPlants.length,
 		completedCount: wateredPlantIds.size,
 		totalTasks: taskIds.size
