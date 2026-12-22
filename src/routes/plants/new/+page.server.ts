@@ -4,6 +4,7 @@ import { put } from '@vercel/blob';
 import { BLOB_READ_WRITE_TOKEN } from '$app/env/private';
 import { Plant } from '../../../lib/server/models/plant';
 import { requireLogin } from '../../../lib/auth';
+import { addCareDays, getCareDay } from '#lib/server/careDates.ts';
 
 const LIGHT_VALUES = ['bright_direct', 'bright_indirect', 'indirect', 'low_light'] as const;
 type Light = (typeof LIGHT_VALUES)[number];
@@ -47,12 +48,6 @@ async function hasValidImageSignature(file: File) {
 function uploadFailure(status: 500 | 502, message: string, values: FormValues) {
 	const errors: Record<string, string> = { image: message };
 	return fail(status, { errors, values });
-}
-
-function addDays(date: Date, days: number) {
-	const d = new Date(date);
-	d.setDate(d.getDate() + days);
-	return d;
 }
 
 function getFormString(data: FormData, name: string) {
@@ -145,7 +140,7 @@ export const actions: Actions = {
 			}
 		}
 
-		const now = new Date();
+		const { now, timezone } = await getCareDay(user.id);
 
 		const plant = await Plant.create({
 			userId: user.id,
@@ -159,12 +154,12 @@ export const actions: Actions = {
 			wateringSchedule: {
 				frequencyDays: wateringDays!,
 				lastWateredAt: null,
-				nextWateringAt: addDays(now, wateringDays!)
+				nextWateringAt: addCareDays(now, wateringDays!, timezone)
 			},
 			fertilizerSchedule: {
 				frequencyDays: fertilizerDays!,
 				lastFertilizedAt: null,
-				nextFertilizingAt: addDays(now, fertilizerDays!)
+				nextFertilizingAt: addCareDays(now, fertilizerDays!, timezone)
 			}
 		});
 

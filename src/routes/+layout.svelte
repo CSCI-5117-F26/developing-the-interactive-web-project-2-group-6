@@ -1,96 +1,104 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { resolve } from '$app/paths';
+	import { asset, resolve } from '$app/paths';
 	import './layout.css';
+
+	import House from '@lucide/svelte/icons/house';
+	import Droplet from '@lucide/svelte/icons/droplet';
+	import Leaf from '@lucide/svelte/icons/leaf';
+	import UserRound from '@lucide/svelte/icons/user-round';
+
+	import favicon from '#lib/assets/rootine-favicon.png';
+	import mascot from '#lib/assets/rootine-mascot.webp';
 	import type { LayoutProps } from './$types';
 
 	let { children, data }: LayoutProps = $props();
+
+	const navLinks = [
+		{ label: 'Home', href: '/', icon: House },
+		{ label: 'Care', href: '/todo', icon: Droplet },
+		{ label: 'Plants', href: '/plants/manage', icon: Leaf },
+		{ label: 'Profile', href: '/profile', icon: UserRound }
+	] as const;
 </script>
 
 <svelte:head>
-	<link rel="icon" href={resolve('/rootine-icon.svg')} type="image/svg+xml" />
-	<link rel="apple-touch-icon" href={resolve('/icon-512.png')} />
-	<link rel="manifest" href={resolve('/manifest.json')} />
+	<title>Rootine</title>
+	<link rel="icon" type="image/png" href={favicon} />
+	<link rel="apple-touch-icon" href={asset('icon-512.png')} />
+	<link rel="manifest" href={asset('manifest.json')} />
 	<meta name="theme-color" content="#1a4447" />
 	<meta name="apple-mobile-web-app-capable" content="yes" />
 	<meta name="apple-mobile-web-app-title" content="Rootine" />
 </svelte:head>
 
-<div class:app-content-with-nav={data.user !== null}>
-	{@render children()}
-</div>
-
 {#if data.user}
-	<nav
-		class="fixed inset-x-0 bottom-0 z-50 mx-auto grid max-w-md grid-cols-3 items-center border-t border-green-200 bg-white/95 shadow-[0_-4px_12px_rgba(20,83,45,0.08)] backdrop-blur"
-		style="height: calc(4rem + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom);"
-		aria-label="Main navigation"
-	>
-		<a
-			href={resolve('/plants/manage')}
-			aria-label="Plants"
-			aria-current={page.url.pathname.startsWith('/plants') ? 'page' : undefined}
-			class="flex h-full items-center justify-center text-green-800 transition-colors hover:text-green-600"
-		>
-			<svg
-				xmlns="http://www.w3.org/2000/svg"
-				viewBox="0 0 24 24"
-				fill="none"
-				stroke="currentColor"
-				stroke-width="1.8"
-				stroke-linecap="round"
-				stroke-linejoin="round"
-				class="size-6"
-				aria-hidden="true"
+	<div class="mx-auto min-h-dvh w-full max-w-md">
+		<!-- Shared header -->
+		<header class="flex items-center justify-between gap-3 px-4 py-3">
+			<a href={resolve('/')} class="flex items-center gap-2">
+				<span class="flex size-11 items-center justify-center rounded-xl bg-main-100 p-1">
+					<img src={mascot} alt="" class="size-full object-contain" />
+				</span>
+
+				<span class="font-heading text-2xl font-extrabold tracking-tight text-main-900">
+					rootine<span class="text-main-500">.</span>
+				</span>
+			</a>
+
+			<a
+				href={resolve('/profile')}
+				aria-label="Your profile"
+				class="flex size-10 shrink-0 items-center justify-center overflow-hidden
+					rounded-full border border-main-200 bg-main-100 font-semibold text-main-800"
 			>
-				<path d="M20 4c-9 0-15 4-15 11a5 5 0 0 0 5 5c7 0 10-7 10-16Z" />
-				<path d="M4 21c3-5 7-8 12-11" />
-			</svg>
-			<span class="sr-only">Plants</span>
-		</a>
-		<a
-			href={resolve('/')}
-			aria-label="Home"
-			aria-current={page.url.pathname === '/' ? 'page' : undefined}
-			class="flex h-full items-center justify-center text-green-800 transition-colors hover:text-green-600"
+				{#if data.user.image}
+					<img src={data.user.image} alt="" class="size-full object-cover" />
+				{:else}
+					{data.user.name?.trim().charAt(0).toUpperCase() || '?'}
+				{/if}
+			</a>
+		</header>
+
+		<!-- Page content -->
+		<div class="app-content-with-nav">
+			{@render children()}
+		</div>
+
+		<!-- Bottom navigation -->
+		<nav
+			class="fixed inset-x-0 bottom-0 z-50 mx-auto grid w-full max-w-md
+				grid-cols-4 border-t border-main-100 bg-white/95 shadow-sm backdrop-blur"
+			style="padding-bottom: env(safe-area-inset-bottom);"
+			aria-label="Main navigation"
 		>
-			<svg
-				xmlns="http://www.w3.org/2000/svg"
-				viewBox="0 0 24 24"
-				fill="none"
-				stroke="currentColor"
-				stroke-width="1.8"
-				stroke-linecap="round"
-				stroke-linejoin="round"
-				class="size-6"
-				aria-hidden="true"
-			>
-				<path d="m3 10 9-7 9 7" />
-				<path d="M5 9v11h14V9M9 20v-6h6v6" />
-			</svg>
-			<span class="sr-only">Home</span>
-		</a>
-		<a
-			href={resolve('/profile')}
-			aria-label="Profile"
-			aria-current={page.url.pathname.startsWith('/profile') ? 'page' : undefined}
-			class="flex h-full items-center justify-center text-green-800 transition-colors hover:text-green-600"
-		>
-			<svg
-				xmlns="http://www.w3.org/2000/svg"
-				viewBox="0 0 24 24"
-				fill="none"
-				stroke="currentColor"
-				stroke-width="1.8"
-				stroke-linecap="round"
-				stroke-linejoin="round"
-				class="size-6"
-				aria-hidden="true"
-			>
-				<circle cx="12" cy="8" r="4" />
-				<path d="M5 21a7 7 0 0 1 14 0" />
-			</svg>
-			<span class="sr-only">Profile</span>
-		</a>
-	</nav>
+			{#each navLinks as link (link.href)}
+				{@const active =
+					link.href === '/plants/manage'
+						? page.route.id?.startsWith('/plants/') === true
+						: page.route.id === link.href}
+
+				<a
+					href={resolve(link.href)}
+					aria-current={active ? 'page' : undefined}
+					class="flex min-h-18 flex-col items-center justify-center gap-1
+						px-1 py-2 text-xs transition-colors
+						{active
+							? 'font-bold text-main-800'
+							: 'font-medium text-slate-500 hover:text-main-800'}"
+				>
+					<span
+						class="flex h-8 w-12 items-center justify-center rounded-xl
+							{active ? 'bg-main-100' : ''}"
+					>
+						<link.icon size={20} strokeWidth={1.8} aria-hidden="true" />
+					</span>
+
+					{link.label}
+				</a>
+			{/each}
+		</nav>
+	</div>
+{:else}
+	{@render children()}
 {/if}
