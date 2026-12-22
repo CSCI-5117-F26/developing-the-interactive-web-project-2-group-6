@@ -1,7 +1,12 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+
+	import ArrowRight from '@lucide/svelte/icons/arrow-right';
+	import Droplet from '@lucide/svelte/icons/droplet';
 	import Leaf from '@lucide/svelte/icons/leaf';
 	import Plus from '@lucide/svelte/icons/plus';
+
+	import mascot from '#lib/assets/rootine-mascot.webp';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -23,60 +28,72 @@
 	</section>
 
 	<!-- Daily care -->
-	<section class="flex flex-col gap-3">
-		<h2 class="text-lg font-bold">Today's care</h2>
+	<section
+		class="flex flex-col gap-5 rounded-2xl bg-linear-to-br from-main-900 to-main-700
+			p-5 text-white shadow-md"
+	>
+		<div class="flex items-center justify-between gap-3">
+			<div class="min-w-0 flex-1">
+				<div class="mb-2 flex items-center gap-1.5 text-sm font-medium text-main-100">
+					<Droplet size={16} />
+					Today's care
+				</div>
 
-		<div class="flex flex-col gap-4 rounded-xl bg-white p-5 shadow-sm">
-			<div>
-				<h3 class="text-base font-bold">Watering reminder</h3>
-
-				<p class="text-sm text-green-700">
+				<h2 class="text-2xl leading-tight font-extrabold tracking-tight">
 					{#if data.remainingCount > 0}
 						{data.remainingCount}
-						{data.remainingCount === 1 ? 'plant needs' : 'plants need'} watering today
+						{data.remainingCount === 1 ? 'plant needs' : 'plants need'} water
 					{:else if data.totalPlants > 0}
 						You're all caught up!
 					{:else}
-						Add a plant to start tracking its care.
+						Ready to grow?
 					{/if}
-				</p>
+				</h2>
 			</div>
 
-			<!-- Watering progress -->
-			{#if data.totalTasks > 0}
-				<div class="flex flex-col gap-2">
-					<div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-sm">
-						<span class="font-medium">Today's progress</span>
-
-						<span class="text-green-700">
-							{data.completedCount} of {data.totalTasks} watered
-						</span>
-					</div>
-
-					<div class="h-2 overflow-hidden rounded-full bg-green-100">
-						<div
-							class="h-full rounded-full bg-green-600 transition-all duration-300"
-							style="width: {progressPercent}%"
-							role="progressbar"
-							aria-label="Today's watering progress"
-							aria-valuemin="0"
-							aria-valuemax={data.totalTasks}
-							aria-valuenow={data.completedCount}
-						></div>
-					</div>
-				</div>
-			{/if}
-
-			<a
-				href={resolve('/todo')}
-				class="flex items-center justify-center gap-2 rounded-xl bg-green-600 px-4 py-3
-					text-sm font-semibold text-white shadow-sm transition hover:bg-green-700
-					active:translate-y-0.5"
+			<div
+				class="flex size-20 shrink-0 items-center justify-center rounded-2xl
+					bg-main-100/90 p-2 min-[375px]:size-24"
 			>
-				View daily care
-				<span aria-hidden="true">&rarr;</span>
-			</a>
+				<img src={mascot} alt="" class="size-full object-contain" />
+			</div>
 		</div>
+
+		<!-- Watering progress -->
+		{#if data.totalTasks > 0}
+			<div class="flex flex-col gap-2">
+				<div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-sm">
+					<span class="font-medium">Today's progress</span>
+
+					<span class="text-main-100">
+						{data.completedCount} of {data.totalTasks} watered
+					</span>
+				</div>
+
+				<div class="h-2 overflow-hidden rounded-full bg-white/20">
+					<div
+						class="h-full rounded-full bg-main-200 transition-all duration-300"
+						style="width: {progressPercent}%"
+						role="progressbar"
+						aria-label="Today's watering progress"
+						aria-valuemin="0"
+						aria-valuemax={data.totalTasks}
+						aria-valuenow={data.completedCount}
+					></div>
+				</div>
+			</div>
+		{:else}
+			<p class="text-sm text-main-100">No watering tasks scheduled for today.</p>
+		{/if}
+
+		<a
+			href={resolve('/todo')}
+			class="flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-3
+				text-sm font-bold text-main-800 transition hover:bg-main-50 active:scale-[0.98]"
+		>
+			View daily care
+			<ArrowRight size={18} />
+		</a>
 	</section>
 
 	<!-- Plant collection -->
@@ -86,7 +103,8 @@
 				<h2 class="text-lg font-bold">Your plants</h2>
 
 				<p class="text-xs text-slate-600">
-					{data.totalPlants} {data.totalPlants === 1 ? 'plant' : 'plants'} in your collection
+					{data.totalPlants}
+					{data.totalPlants === 1 ? 'plant' : 'plants'} in your collection
 				</p>
 			</div>
 
@@ -147,9 +165,7 @@
 			<div class="flex flex-col items-center gap-2 rounded-xl bg-white p-6 text-center shadow-sm">
 				<Leaf size={32} class="text-green-400" />
 				<h3 class="font-bold">Your garden starts here</h3>
-				<p class="text-sm text-slate-600">
-					Add your first plant to start tracking its care.
-				</p>
+				<p class="text-sm text-slate-600">Add your first plant to start tracking its care.</p>
 			</div>
 		{/if}
 
