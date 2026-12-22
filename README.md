@@ -85,9 +85,23 @@ Which (if any) progressive web app feature(s) does your app support?
 **[Add a screenshot of each key page](https://stackoverflow.com/questions/10189356/how-to-add-screenshot-to-readmes-in-github-repository)
 along with a very brief caption:**
 
-![](https://media.giphy.com/media/o0vwzuFwCGAFO/giphy.gif)
+** Home
+![Home](/images/home-mobile.png?raw=true "Home")
 
+** Daily Care
+![Daily Care](/images/daily-care-mobile.png?raw=true "Daily Care")
 
+** Login
+![Login](/images/login-mobile.png?raw=true "Login")
+
+** Manage Plants
+![Manage Plants](/images/manage-plants-mobile.png?raw=true "Manage Plants")
+
+** Add Plant
+![Add Plant](/images/add-plant-mobile.png?raw=true "Add Plant")
+
+** View Plant
+![View Plant](/images/view-plant-mobile.png?raw=true "Manage Plants")
 
 ## External Dependencies
 
@@ -96,6 +110,7 @@ Please do not document required libraries (e.g., VUE, Firebase, vuefire).**
 
 * Library or service name: description of use
 * Zod: input verification on profile page.
+* tzdate: displaying different timezones
 
 **If there's anything else you would like to disclose about how your project
 relied on external code, expertise, or anything else, please disclose that
