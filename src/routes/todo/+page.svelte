@@ -1,5 +1,14 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import { resolve } from '$app/paths';
+
+	import Droplet from '@lucide/svelte/icons/droplet';
+	import CalendarDays from '@lucide/svelte/icons/calendar-days';
+	import Leaf from '@lucide/svelte/icons/leaf';
+	import Check from '@lucide/svelte/icons/check';
+	import ArrowRight from '@lucide/svelte/icons/arrow-right';
+
+	import mascot from '#lib/assets/rootine-mascot.webp';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
@@ -13,35 +22,39 @@
 	);
 </script>
 
-<main class="mx-auto flex max-w-md flex-col gap-4 p-4 text-green-950">
+<main class="mx-auto flex max-w-md flex-col gap-4 p-4 text-main-950">
 	<!-- Page heading -->
 	<section>
-		<h1 class="text-2xl font-bold tracking-tight">Daily care</h1>
+		<h1 class="text-2xl font-extrabold tracking-tight">Daily care</h1>
 
 		<p class="mt-1 text-sm text-slate-600">
 			{#if data.remainingCount > 0}
 				{data.remainingCount}
 				{data.remainingCount === 1 ? 'plant still needs' : 'plants still need'} care today
 			{:else}
-				All plants are cared for today!
+				No watering tasks remaining today.
 			{/if}
 		</p>
 	</section>
 
 	<!-- Watering progress -->
 	{#if data.totalTasks > 0}
-		<section class="flex flex-col gap-2 rounded-xl bg-white p-4 shadow-sm">
+		<section
+			class="flex flex-col gap-2 rounded-2xl border border-main-200/70
+				bg-white p-4 shadow-sm"
+		>
 			<div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-sm">
-				<span class="font-semibold text-green-900">Today's progress</span>
+				<span class="font-semibold text-main-900">Today's progress</span>
 
-				<span class="font-medium text-green-700">
+				<span class="font-medium text-main-700">
 					{data.completedCount} of {data.totalTasks} watered
 				</span>
 			</div>
 
-			<div class="h-2 overflow-hidden rounded-full bg-green-100">
+			<div class="h-2 overflow-hidden rounded-full bg-main-100">
 				<div
-					class="h-full rounded-full bg-green-600 transition-all duration-300"
+					class="h-full rounded-full bg-linear-to-r from-main-600 to-main-400
+						transition-all duration-300"
 					style="width: {progressPercent}%"
 					role="progressbar"
 					aria-label="Today's watering progress"
@@ -55,31 +68,48 @@
 
 	<!-- Current plant -->
 	{#if currentPlant}
-		<section class="overflow-hidden rounded-xl bg-white shadow-sm">
-			{#if currentPlant.imageUrl}
-				<img
-					src={currentPlant.imageUrl}
-					alt={currentPlant.name}
-					class="h-52 w-full bg-green-50 object-cover"
-				/>
-			{:else}
-				<div class="flex h-52 items-center justify-center bg-green-50 text-sm text-green-700">
-					No photo available
-				</div>
-			{/if}
+		<section class="overflow-hidden rounded-2xl border border-main-200/70 bg-white shadow-sm">
+			<div class="aspect-[4/3] max-h-64 overflow-hidden bg-main-50">
+				{#if currentPlant.imageUrl}
+					<img src={currentPlant.imageUrl} alt={currentPlant.name} class="size-full object-cover" />
+				{:else}
+					<div
+						class="flex size-full flex-col items-center justify-center gap-2
+							bg-linear-to-br from-main-50 to-main-100 text-main-500"
+					>
+						<Leaf size={48} strokeWidth={1.5} />
+						<span class="text-sm text-main-700">No photo available</span>
+					</div>
+				{/if}
+			</div>
 
 			<div class="flex flex-col gap-4 p-4">
-				<div>
-					<h2 class="text-lg font-bold text-green-900">{currentPlant.name}</h2>
+				<h2 class="text-xl font-extrabold tracking-tight break-words">
+					{currentPlant.name}
+				</h2>
 
-					<p class="text-sm text-green-700">
-						Water every {currentPlant.frequencyDays}
-						{currentPlant.frequencyDays === 1 ? 'day' : 'days'}
-					</p>
+				<!-- Care information -->
+				<div class="grid grid-cols-2 gap-2">
+					<div class="flex flex-col gap-1 rounded-xl bg-main-50 p-3">
+						<div class="flex items-center gap-1.5 text-xs text-main-700">
+							<Droplet size={15} />
+							Watering
+						</div>
 
-					<p class="text-xs text-green-600">
-						Last watered: {currentPlant.lastWatered}
-					</p>
+						<p class="text-sm font-semibold">
+							Every {currentPlant.frequencyDays}
+							{currentPlant.frequencyDays === 1 ? 'day' : 'days'}
+						</p>
+					</div>
+
+					<div class="flex flex-col gap-1 rounded-xl bg-main-50 p-3">
+						<div class="flex items-center gap-1.5 text-xs text-main-700">
+							<CalendarDays size={15} />
+							Last watered
+						</div>
+
+						<p class="text-sm font-semibold">{currentPlant.lastWatered}</p>
+					</div>
 				</div>
 
 				<!-- Watering controls -->
@@ -88,10 +118,11 @@
 						<input type="hidden" name="plantId" value={currentPlant.id} />
 
 						<button
-							class="w-full cursor-pointer rounded-xl bg-green-600 px-4 py-3
-								text-sm font-semibold text-white shadow-sm transition
-								hover:bg-green-700 active:translate-y-0.5"
+							class="flex w-full cursor-pointer items-center justify-center gap-2
+								rounded-xl bg-main-700 px-4 py-3 text-sm font-bold text-white
+								shadow-sm transition hover:bg-main-800 active:scale-[0.98]"
 						>
+							<Check size={18} />
 							Mark as watered
 						</button>
 					</form>
@@ -100,10 +131,13 @@
 						<input type="hidden" name="plantId" value={currentPlant.id} />
 
 						<button
-							class="w-full cursor-pointer py-1 text-center text-sm font-medium
-								text-green-700 hover:text-green-900"
+							class="flex w-full cursor-pointer items-center justify-center
+								gap-2 rounded-xl border border-main-200 px-4 py-3
+								text-sm font-semibold text-main-700 transition
+								hover:bg-main-50 active:scale-[0.98]"
 						>
-							Skip for now &rarr;
+							Skip for now
+							<ArrowRight size={16} />
 						</button>
 					</form>
 				</div>
@@ -111,24 +145,49 @@
 		</section>
 	{:else}
 		<!-- Completion state -->
-		<section class="rounded-xl bg-white p-8 text-center shadow-sm">
-			{#if data.remainingCount > 0}
-				<p class="text-base font-bold text-green-900">No more plants to water right now.</p>
+		<section
+			class="flex flex-col items-center gap-4 rounded-2xl border border-main-200/70
+				bg-white p-6 text-center shadow-sm"
+		>
+			<div class="flex size-28 items-center justify-center rounded-2xl bg-main-100 p-3">
+				<img src={mascot} alt="" class="size-full object-contain" />
+			</div>
 
-				<p class="mt-1 text-sm text-green-700">Skipped plants will be available tomorrow.</p>
-			{:else}
-				<p class="text-base font-bold text-green-900">You're all caught up!</p>
+			<div class="flex flex-col gap-2">
+				{#if data.remainingCount > 0}
+					<h2 class="text-xl font-extrabold tracking-tight">That's all for now!</h2>
 
-				<p class="mt-1 text-sm text-green-700">Great job taking care of your plants today.</p>
-			{/if}
+					<p class="text-sm text-slate-600">Skipped plants will be available tomorrow.</p>
+				{:else}
+					<h2 class="text-xl font-extrabold tracking-tight">You're all caught up!</h2>
+
+					<p class="text-sm text-slate-600">
+						{#if data.completedCount > 0}
+							Great job taking care of your plants today.
+						{:else}
+							Your plants don't need watering right now.
+						{/if}
+					</p>
+				{/if}
+			</div>
+
+			<a
+				href={resolve('/')}
+				class="flex w-full items-center justify-center gap-2 rounded-xl
+					bg-main-700 px-4 py-3 text-sm font-semibold text-white
+					transition hover:bg-main-800 active:scale-[0.98]"
+			>
+				Back to home
+				<ArrowRight size={18} />
+			</a>
 		</section>
 	{/if}
 </main>
 
 {#if form?.error}
 	<div
-		class="fixed right-4 left-4 mx-auto max-w-md rounded-xl bg-red-50 p-3
-			text-sm text-red-800 shadow"
+		class="fixed right-4 left-4 mx-auto max-w-md rounded-xl border border-red-200
+			bg-red-50 p-3 text-sm text-red-800 shadow-md"
 		style="bottom: calc(5rem + env(safe-area-inset-bottom));"
 		role="alert"
 	>
