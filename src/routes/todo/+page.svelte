@@ -140,7 +140,7 @@
 						>
 							<input type="hidden" name="plantId" value={currentPlant.id} />
 
-							<ProgressPhoto disabled={submitting} />
+							<ProgressPhoto disabled={submitting} referenceUrl={currentPlant.imageUrl} />
 
 							<button
 								type="submit"
