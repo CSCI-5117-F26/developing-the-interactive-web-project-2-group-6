@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import Leaf from '@lucide/svelte/icons/leaf';
+	import Plus from '@lucide/svelte/icons/plus';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -90,18 +92,73 @@
 
 			<a
 				href={resolve('/plants/manage')}
-				class="text-sm font-semibold text-green-700 hover:text-green-900"
+				class="shrink-0 text-sm font-semibold text-green-700 hover:text-green-900"
 			>
 				View all &rarr;
 			</a>
 		</div>
+
+		{#if data.plants.length > 0}
+			<div class="grid grid-cols-2 gap-3">
+				{#each data.plants as plant (plant.id)}
+					<a
+						href={resolve('/plants/[id]', { id: plant.id })}
+						class="min-w-0 overflow-hidden rounded-xl bg-white shadow-sm
+							transition hover:shadow-md active:scale-[0.98]"
+					>
+						{#if plant.imageUrl}
+							<img
+								src={plant.imageUrl}
+								alt={plant.name}
+								class="aspect-[4/3] w-full object-cover"
+								loading="lazy"
+							/>
+						{:else}
+							<div class="flex aspect-[4/3] items-center justify-center bg-green-50">
+								<Leaf size={36} strokeWidth={1.5} class="text-green-400" />
+							</div>
+						{/if}
+
+						<div class="flex flex-col gap-1 p-3">
+							<h3 class="font-bold break-words">{plant.name}</h3>
+
+							{#if plant.location || plant.species}
+								<p class="text-xs break-words text-slate-600">
+									{plant.location || plant.species}
+								</p>
+							{/if}
+
+							<span
+								class="mt-1 flex items-center gap-1.5 text-xs font-medium
+									{plant.needsWater ? 'text-green-700' : 'text-slate-600'}"
+							>
+								<span
+									class="size-1.5 shrink-0 rounded-full
+										{plant.needsWater ? 'bg-main-500' : 'bg-green-500'}"
+								></span>
+
+								{plant.needsWater ? 'Needs watering' : 'Up to date'}
+							</span>
+						</div>
+					</a>
+				{/each}
+			</div>
+		{:else}
+			<div class="flex flex-col items-center gap-2 rounded-xl bg-white p-6 text-center shadow-sm">
+				<Leaf size={32} class="text-green-400" />
+				<h3 class="font-bold">Your garden starts here</h3>
+				<p class="text-sm text-slate-600">
+					Add your first plant to start tracking its care.
+				</p>
+			</div>
+		{/if}
 
 		<a
 			href={resolve('/plants/new')}
 			class="flex items-center justify-center gap-2 rounded-xl bg-white p-4
 				text-sm font-semibold text-green-900 shadow-sm transition hover:bg-green-50"
 		>
-			<span aria-hidden="true">+</span>
+			<Plus size={18} />
 			Add a plant
 		</a>
 	</section>
