@@ -27,7 +27,7 @@
 		aria-label="Main navigation"
 	>
 		<a
-			href={resolve('/plants/[id]', { id: '1' })}
+			href={resolve('/plants/manage')}
 			aria-label="Plants"
 			aria-current={page.url.pathname.startsWith('/plants') ? 'page' : undefined}
 			class="flex h-full items-center justify-center text-green-800 transition-colors hover:text-green-600"

@@ -1,10 +1,11 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
-	import { onDestroy } from 'svelte';
+	import { onDestroy, untrack } from 'svelte';
 	import type { PageProps } from './$types';
 
 	let { form }: PageProps = $props();
+	const initialValues = untrack(() => form?.values);
 
 	const lightOptions = [
 		{ value: 'bright_direct', label: 'Bright direct' },
@@ -24,12 +25,16 @@
 	const wateringOptions = Array.from({ length: 30 }, (_, i) => i + 1);
 	const fertilizerOptions = Array.from({ length: 90 }, (_, i) => i + 1);
 
-	let name = $state(form?.values?.name ?? '');
+	let name = $state(initialValues?.name ?? '');
+	let species = $state(initialValues?.species ?? '');
+	let waterAmount = $state(initialValues?.waterAmount ?? '');
+	let location = $state(initialValues?.location ?? '');
+	let about = $state(initialValues?.about ?? '');
 	let imagePreviewUrl = $state('');
-	let imageInput: HTMLInputElement | undefined;
-	let light = $state(form?.values?.lightRequirement || 'bright_direct');
-	let wateringDays = $state(Number(form?.values?.wateringFrequencyDays) || 3);
-	let fertilizerDays = $state(Number(form?.values?.fertilizerFrequencyDays) || 7);
+	let imageInput = $state<HTMLInputElement>();
+	let light = $state(initialValues?.lightRequirement || 'bright_direct');
+	let wateringDays = $state(Number(initialValues?.wateringFrequencyDays) || 3);
+	let fertilizerDays = $state(Number(initialValues?.fertilizerFrequencyDays) || 7);
 	let submitting = $state(false);
 
 	function updateImagePreview(event: Event) {
@@ -152,6 +157,77 @@
 			/>
 			{#if form?.errors?.name}
 				<p class="px-1 text-xs text-red-600">{form.errors.name}</p>
+			{/if}
+		</section>
+
+		<section class="flex flex-col gap-1">
+			<label for="plant-species" class="px-1 text-sm font-semibold text-green-900">
+				Species <span class="font-normal text-green-700">(optional)</span>
+			</label>
+			<input
+				id="plant-species"
+				type="text"
+				name="species"
+				bind:value={species}
+				maxlength="100"
+				class="w-full rounded-xl bg-white px-4 py-3 text-sm text-green-900 shadow-sm outline-none placeholder:text-green-600/70 focus:ring-2 focus:ring-green-500"
+			/>
+			{#if form?.errors?.species}
+				<p class="px-1 text-xs text-red-600" role="alert">{form.errors.species}</p>
+			{/if}
+		</section>
+
+		<section class="flex flex-col gap-1">
+			<label for="plant-water-amount" class="px-1 text-sm font-semibold text-green-900">
+				Water amount <span class="font-normal text-green-700">(optional)</span>
+			</label>
+			<input
+				id="plant-water-amount"
+				type="text"
+				name="waterAmount"
+				bind:value={waterAmount}
+				maxlength="100"
+				placeholder="e.g. 1 cup"
+				class="w-full rounded-xl bg-white px-4 py-3 text-sm text-green-900 shadow-sm outline-none placeholder:text-green-600/70 focus:ring-2 focus:ring-green-500"
+			/>
+			{#if form?.errors?.waterAmount}
+				<p class="px-1 text-xs text-red-600" role="alert">{form.errors.waterAmount}</p>
+			{/if}
+		</section>
+
+		<section class="flex flex-col gap-1">
+			<label for="plant-location" class="px-1 text-sm font-semibold text-green-900">
+				Location <span class="font-normal text-green-700">(optional)</span>
+			</label>
+			<input
+				id="plant-location"
+				type="text"
+				name="location"
+				bind:value={location}
+				maxlength="100"
+				placeholder="e.g. Living room"
+				class="w-full rounded-xl bg-white px-4 py-3 text-sm text-green-900 shadow-sm outline-none placeholder:text-green-600/70 focus:ring-2 focus:ring-green-500"
+			/>
+			{#if form?.errors?.location}
+				<p class="px-1 text-xs text-red-600" role="alert">{form.errors.location}</p>
+			{/if}
+		</section>
+
+		<section class="flex flex-col gap-1">
+			<label for="plant-about" class="px-1 text-sm font-semibold text-green-900">
+				About <span class="font-normal text-green-700">(optional)</span>
+			</label>
+			<textarea
+				id="plant-about"
+				name="about"
+				bind:value={about}
+				maxlength="1000"
+				rows="4"
+				placeholder="Notes about your plant"
+				class="w-full resize-y rounded-xl bg-white px-4 py-3 text-sm text-green-900 shadow-sm outline-none placeholder:text-green-600/70 focus:ring-2 focus:ring-green-500"
+			></textarea>
+			{#if form?.errors?.about}
+				<p class="px-1 text-xs text-red-600" role="alert">{form.errors.about}</p>
 			{/if}
 		</section>
 
