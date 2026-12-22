@@ -7,8 +7,7 @@ import type { Actions, PageServerLoad } from './$types';
 
 const settingsInput = z.object({
   timezone: z.enum(TIMEZONES as [string, ...string[]]),
-  theme: z.enum(THEMES),
-  notificationsEnabled: z.boolean()
+  theme: z.enum(THEMES)
 });
 
 export const load: PageServerLoad = async () => {
@@ -32,8 +31,7 @@ export const actions: Actions = {
 
     const parsed = settingsInput.safeParse({
       timezone: form.get('timezone'),
-      theme: form.get('theme'),
-      notificationsEnabled: form.get('notificationsEnabled') === 'on'
+      theme: form.get('theme')
     });
     if (!parsed.success) return fail(400, { error: 'Invalid settings' });
 
