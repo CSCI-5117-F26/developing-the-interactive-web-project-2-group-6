@@ -1,26 +1,28 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import type { PageProps } from './$types';
+
+	let { data }: PageProps = $props();
 
 	const plantsNeedingWater = 3;
 
-	const quickLinks = [
-		{ label: 'Manage Plants', href: '/plants/manage' },
-		{ label: 'Add Plant', href: '/plants/new' },
-		{ label: 'To-do List', href: '/todo' },
-		{ label: 'Profile', href: '/profile' }
-	] as const;
+	let firstName = $derived(data.user?.name?.trim().split(/\s+/)[0] || 'there');
 </script>
 
-<main class="mx-auto flex max-w-md flex-col gap-5 p-4 text-green-950">
+<main class="mx-auto flex max-w-md flex-col gap-6 p-4 text-green-950">
+	<!-- Greeting -->
+	<section>
+		<h1 class="text-2xl font-bold tracking-tight">Hi, {firstName}!</h1>
+		<p class="mt-1 text-sm text-slate-600">Let's keep your plants growing.</p>
+	</section>
+
+	<!-- Daily care -->
 	<section class="flex flex-col gap-3">
-		<div>
-			<h1 class="text-2xl font-bold text-green-900">Today</h1>
-			<p class="text-sm text-green-700">Here is what your plants need.</p>
-		</div>
+		<h2 class="text-lg font-bold">Today's care</h2>
 
 		<div class="flex flex-col gap-4 rounded-xl bg-white p-5 shadow-sm">
 			<div>
-				<h3 class="text-base font-bold text-green-900">Watering Reminder</h3>
+				<h3 class="text-base font-bold">Watering reminder</h3>
 				<p class="text-sm text-green-700">
 					{plantsNeedingWater} plants need watering today
 				</p>
@@ -28,26 +30,36 @@
 
 			<a
 				href={resolve('/todo')}
-				class="flex items-center justify-center gap-2 rounded-xl bg-green-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-green-700 active:translate-y-0.5"
+				class="flex items-center justify-center gap-2 rounded-xl bg-green-600 px-4 py-3
+					text-sm font-semibold text-white shadow-sm transition hover:bg-green-700
+					active:translate-y-0.5"
 			>
-				<span>View To-do List</span>
+				View daily care
 				<span aria-hidden="true">&rarr;</span>
 			</a>
 		</div>
 	</section>
 
+	<!-- Plant collection -->
 	<section class="flex flex-col gap-3">
-		<h2 class="text-lg font-bold text-green-900">Quick Links</h2>
+		<div class="flex items-center justify-between gap-3">
+			<h2 class="text-lg font-bold">Your plants</h2>
 
-		<div class="grid grid-cols-2 gap-3">
-			{#each quickLinks as link (link.label)}
-				<a
-					href={resolve(link.href)}
-					class="flex min-h-20 items-center justify-center rounded-xl bg-white p-4 text-center text-sm font-semibold text-green-900 shadow-sm transition hover:bg-green-50 active:translate-y-0.5"
-				>
-					{link.label}
-				</a>
-			{/each}
+			<a
+				href={resolve('/plants/manage')}
+				class="text-sm font-semibold text-green-700 hover:text-green-900"
+			>
+				View all &rarr;
+			</a>
 		</div>
+
+		<a
+			href={resolve('/plants/new')}
+			class="flex items-center justify-center gap-2 rounded-xl bg-white p-4
+				text-sm font-semibold text-green-900 shadow-sm transition hover:bg-green-50"
+		>
+			<span aria-hidden="true">+</span>
+			Add a plant
+		</a>
 	</section>
 </main>
