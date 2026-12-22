@@ -10,4 +10,4 @@ export const variables = defineEnvVars({
 	GITHUB_CLIENT_SECRET: {},
 	BETTER_AUTH_SECRET: {},
 	BETTER_AUTH_URL: {}
-});
+})

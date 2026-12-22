@@ -4,6 +4,7 @@ import mongoose from 'mongoose';
 import { connectDB } from '#lib/server/db';
 import { redirect } from '@sveltejs/kit';
 import { getRequestEvent } from '$app/server';
+import { DEFAULT_SETTINGS } from '#lib/settings'
 
 import {
   BETTER_AUTH_SECRET,
@@ -23,6 +24,19 @@ export const auth = betterAuth({
     github: {
       clientId: GITHUB_CLIENT_ID as string,
       clientSecret: GITHUB_CLIENT_SECRET as string,
+    }
+  },
+  databaseHooks: {
+    user: {
+      create: {
+        after: async (user) => {
+          await UserSettings.findOneAndUpdate(
+            { userId: user.id },
+            { $setOnInsert: { userId: user.id, ...DEFAULT_SETTINGS } },
+            { upsert: true }
+          );
+        }
+      }
     }
   }
 });

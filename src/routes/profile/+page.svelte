@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { VAPID_PUBLIC_KEY } from '$app/env/public';
+	import { enhance } from '$app/forms';
+	import { THEMES, TIMEZONES } from '#lib/settings';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { authClient } from '#lib/auth-client.ts';
@@ -96,19 +98,42 @@
 	<div
 		class="flex flex-col divide-y divide-green-200 overflow-hidden rounded-xl bg-white shadow-sm"
 	>
-		{#each data.selects as { key, label, options } (key)}
+		<form
+			method="POST"
+			use:enhance={() => {
+				return async ({ update }) => {
+					await update({ reset: false });
+				};
+			}}
+			onchange={(e) => e.currentTarget.requestSubmit()}
+			class="flex flex-col divide-y divide-green-200 overflow-hidden rounded-xl bg-white shadow-sm"
+		>
 			<label class="flex items-center justify-between p-4">
-				{label}
+				Time Zone
 				<select
-					class="rounded-md bg-transparent text-right text-green-700"
-					value={data.settings[key]}
+					name="timezone"
+					value={data.settings.timezone}
+					class="max-w-48 rounded-md bg-transparent text-right text-green-700"
 				>
-					{#each Object.entries(options) as [value, text] (value)}
-						<option {value}>{text}</option>
+					{#each TIMEZONES as tz (tz)}
+						<option value={tz}>{tz.replaceAll('_', ' ')}</option>
 					{/each}
 				</select>
 			</label>
-		{/each}
+
+			<label class="flex items-center justify-between p-4">
+				Appearance
+				<select
+					name="theme"
+					value={data.settings.theme}
+					class="rounded-md bg-transparent text-right text-green-700 capitalize"
+				>
+					{#each THEMES as t (t)}
+						<option value={t}>{t}</option>
+					{/each}
+				</select>
+			</label>
+		</form>
 
 		<label class="flex items-center justify-between p-4 transition-colors">
 			<span>

@@ -1,33 +1,46 @@
-import { requireLogin } from '#lib/auth.js';
-import type { PageLoad } from './$types';
+import { fail } from '@sveltejs/kit';
+import { z } from 'zod';
+import { requireLogin } from '#lib/auth';
+import { UserSettings } from '#lib/server/models/userSettings';
+import { THEMES, TIMEZONES, DEFAULT_SETTINGS } from '#lib/settings';
+import type { Actions, PageServerLoad } from './$types';
 
-export const load: PageLoad = () => {
-  const user = requireLogin()
-  const settings = {
-    location: 'US',
-    climate: 'continental',
-    appearance: 'light',
-    notifications: true,
-  }
-  const selects = [
-    {
-      key: 'location',
-      label: 'Location',
-      options: { US: 'United States', MX: 'Mexico', CA: 'Canada' }
-    },
-    {
-      key: 'climate',
-      label: 'Climate',
-      options: { temperate: 'Temperate', dry: 'Dry', continental: 'Continental' }
-    },
-    {
-      key: 'appearance',
-      label: 'Appearance',
-      options: { light: 'Light', dark: 'Dark' }
-    }
-  ] as const;
+const settingsInput = z.object({
+  timezone: z.enum(TIMEZONES as [string, ...string[]]),
+  theme: z.enum(THEMES)
+});
+
+export const load: PageServerLoad = async () => {
+  const user = await requireLogin();
+  const doc = await UserSettings.findOne({ userId: user.id }).lean();
 
   return {
-    user, settings, selects
+    user,
+    settings: {
+      timezone: doc?.timezone ?? DEFAULT_SETTINGS.timezone,
+      theme: doc?.theme ?? DEFAULT_SETTINGS.theme,
+      notificationsEnabled: doc?.notificationsEnabled ?? DEFAULT_SETTINGS.notificationsEnabled
+    }
   };
+};
+
+export const actions: Actions = {
+  default: async ({ request }) => {
+    const user = await requireLogin();
+    const form = await request.formData();
+
+    const parsed = settingsInput.safeParse({
+      timezone: form.get('timezone'),
+      theme: form.get('theme')
+    });
+    if (!parsed.success) return fail(400, { error: 'Invalid settings' });
+
+    await UserSettings.findOneAndUpdate({ userId: user.id }, parsed.data, {
+      upsert: true,
+      runValidators: true,
+      setDefaultsOnInsert: true
+    });
+
+    return { success: true };
+  }
 };
