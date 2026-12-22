@@ -21,15 +21,17 @@ CSCI 5117, Fall 2026, [assignment description](https://canvas.umn.edu/courses/57
 **Describe the most challenging features you implemented
 (one sentence per bullet, maximum 4 bullets):**
 
-* ...
+* Push notifications, hard to make integrate with vercel.
 
 Which (if any) device integration(s) does your app support?
 
-* ...
+* Camera for adding plant images.
+* Push notifications for watering reminders.
 
 Which (if any) progressive web app feature(s) does your app support?
 
-* ...
+* Push notifications
+* Can be added as a phone app or desktop
 
 
 
@@ -93,7 +95,7 @@ along with a very brief caption:**
 Please do not document required libraries (e.g., VUE, Firebase, vuefire).**
 
 * Library or service name: description of use
-* ...
+* Zod: input verification on profile page.
 
 **If there's anything else you would like to disclose about how your project
 relied on external code, expertise, or anything else, please disclose that
