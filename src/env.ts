@@ -1,6 +1,10 @@
 import { defineEnvVars } from '@sveltejs/kit/env';
 
 export const variables = defineEnvVars({
+	VAPID_PUBLIC_KEY: { public: true },
+	VAPID_PRIVATE_KEY: {},
+	CRON_SECRET: {},
+	VAPID_SUBJECT: {},
 	MONGODB_URI: {},
 	GITHUB_CLIENT_ID: {},
 	GITHUB_CLIENT_SECRET: {},
