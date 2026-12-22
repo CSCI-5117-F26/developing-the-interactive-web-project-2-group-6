@@ -1,8 +1,8 @@
 import { fail } from '@sveltejs/kit';
 import { z } from 'zod';
-import { requireLogin } from '#lib/auth';
-import { UserSettings } from '#lib/server/models/userSettings';
-import { THEMES, TIMEZONES, DEFAULT_SETTINGS } from '#lib/settings';
+import { requireLogin } from '#lib/auth.ts';
+import { UserSettings } from '#lib/server/models/userSettings.ts';
+import { THEMES, TIMEZONES, DEFAULT_SETTINGS } from '#lib/settings.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 const settingsInput = z.object({

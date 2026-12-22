@@ -1,5 +1,5 @@
 import mongoose, { type InferSchemaType } from 'mongoose';
-import { THEMES, DEFAULT_SETTINGS } from '#lib/settings';
+import { THEMES, DEFAULT_SETTINGS } from '#lib/settings.ts';
 
 const userSettingsSchema = new mongoose.Schema(
 	{

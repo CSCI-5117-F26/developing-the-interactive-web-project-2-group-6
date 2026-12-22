@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { resolve } from '$app/paths';
+	import { asset, resolve } from '$app/paths';
 	import './layout.css';
 
 	import House from '@lucide/svelte/icons/house';
@@ -25,6 +25,11 @@
 <svelte:head>
 	<title>Rootine</title>
 	<link rel="icon" type="image/png" href={favicon} />
+	<link rel="apple-touch-icon" href={asset('icon-512.png')} />
+	<link rel="manifest" href={asset('manifest.json')} />
+	<meta name="theme-color" content="#1a4447" />
+	<meta name="apple-mobile-web-app-capable" content="yes" />
+	<meta name="apple-mobile-web-app-title" content="Rootine" />
 </svelte:head>
 
 {#if data.user}
@@ -71,7 +76,7 @@
 				{@const active =
 					link.href === '/plants/manage'
 						? page.route.id?.startsWith('/plants/') === true
-						: page.url.pathname === resolve(link.href)}
+						: page.route.id === link.href}
 
 				<a
 					href={resolve(link.href)}

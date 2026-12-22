@@ -2,7 +2,7 @@
 	import { onMount } from 'svelte';
 	import { VAPID_PUBLIC_KEY } from '$app/env/public';
 	import { enhance } from '$app/forms';
-	import { THEMES, TIMEZONES } from '#lib/settings';
+	import { THEMES, TIMEZONES } from '#lib/settings.ts';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { authClient } from '#lib/auth-client.ts';
