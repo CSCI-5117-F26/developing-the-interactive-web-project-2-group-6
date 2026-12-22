@@ -2,14 +2,18 @@
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import './layout.css';
-	import favicon from '#lib/assets/favicon.svg';
 	import type { LayoutProps } from './$types';
 
 	let { children, data }: LayoutProps = $props();
 </script>
 
 <svelte:head>
-	<link rel="icon" href={favicon} />
+	<link rel="icon" href={resolve('/rootine-icon.svg')} type="image/svg+xml" />
+	<link rel="apple-touch-icon" href={resolve('/icon-512.png')} />
+	<link rel="manifest" href={resolve('/manifest.json')} />
+	<meta name="theme-color" content="#1a4447" />
+	<meta name="apple-mobile-web-app-capable" content="yes" />
+	<meta name="apple-mobile-web-app-title" content="Rootine" />
 </svelte:head>
 
 <div class:app-content-with-nav={data.user !== null}>
