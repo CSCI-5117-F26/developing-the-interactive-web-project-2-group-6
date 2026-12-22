@@ -9,5 +9,8 @@ export const variables = defineEnvVars({
 	GITHUB_CLIENT_ID: {},
 	GITHUB_CLIENT_SECRET: {},
 	BETTER_AUTH_SECRET: {},
-	BETTER_AUTH_URL: {}
-})
+	BETTER_AUTH_URL: {},
+	BLOB_READ_WRITE_TOKEN: {
+		schema: (value) => value || undefined
+	}
+});
