@@ -3,7 +3,7 @@
 	const plantsNeedingWater = 3;
 
 	const quickLinks = [
-		{ label: 'Manage Plants', href: '/plants/1' },
+		{ label: 'Manage Plants', href: '/plants/manage' },
 		{ label: 'Add Plant', href: '/plants/new' },
 		{ label: 'To-do List', href: '/todo' },
 		{ label: 'Profile', href: '/profile' }
