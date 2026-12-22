@@ -50,12 +50,6 @@ function uploadFailure(status: 500 | 502, message: string, values: FormValues) {
 	return fail(status, { errors, values });
 }
 
-function addDays(date: Date, days: number) {
-	const d = new Date(date);
-	d.setDate(d.getDate() + days);
-	return d;
-}
-
 function getFormString(data: FormData, name: string) {
 	const value = data.get(name);
 	return typeof value === 'string' ? value : '';

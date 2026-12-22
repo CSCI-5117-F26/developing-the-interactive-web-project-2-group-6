@@ -7,7 +7,9 @@ import { requireLogin } from '../../../lib/auth';
 import { DEFAULT_SETTINGS } from '../../../lib/settings';
 import { isValidObjectId } from 'mongoose';
 import { TZDate } from '@date-fns/tz';
-import { addDays, differenceInCalendarDays, format, isSameDay } from 'date-fns';
+import { differenceInCalendarDays, format, isSameDay } from 'date-fns';
+import { addCareDays, getCareDay } from '#lib/server/careDates.ts';
+import { waterPlant } from '#lib/server/watering.ts';
 
 const DATE_FORMAT = 'MMM d, yyyy';
 const LIGHT_VALUES = ['bright_direct', 'bright_indirect', 'indirect', 'low_light'] as const;
@@ -142,7 +144,7 @@ export const actions: Actions = {
 		const plant = await Plant.findOne({ _id: params.id, userId: user.id });
 		if (!plant) error(404, 'Plant not found');
 
-		const now = new Date();
+		const { now, timezone } = await getCareDay(user.id);
 		plant.name = name;
 		plant.species = species;
 		plant.lightRequirement = lightRequirement;
@@ -150,14 +152,20 @@ export const actions: Actions = {
 		plant.location = location;
 		plant.about = about;
 		plant.wateringSchedule!.frequencyDays = wateringDays;
-		plant.wateringSchedule!.nextWateringAt = addDays(
+		plant.wateringSchedule!.nextWateringAt = addCareDays(
 			plant.wateringSchedule!.lastWateredAt ?? now,
-			wateringDays
+			wateringDays,
+			timezone
 		);
+
 		plant.fertilizerSchedule = {
 			frequencyDays: fertilizerDays,
 			lastFertilizedAt: plant.fertilizerSchedule?.lastFertilizedAt ?? null,
-			nextFertilizingAt: addDays(plant.fertilizerSchedule?.lastFertilizedAt ?? now, fertilizerDays)
+			nextFertilizingAt: addCareDays(
+				plant.fertilizerSchedule?.lastFertilizedAt ?? now,
+				fertilizerDays,
+				timezone
+			)
 		};
 
 		await plant.save();
@@ -175,17 +183,19 @@ export const actions: Actions = {
 		redirect(303, '/plants/manage');
 	},
 
-	water: async ({ params }) => {
+	water: async ({ params, request }) => {
 		const user = requireLogin();
-		const plant = await Plant.findOne({ _id: params.id, userId: user.id });
-		if (!plant) error(404, 'Plant not found');
-		const schedule = plant.wateringSchedule!;
-		const settings = await UserSettings.findOne({ userId: user.id }).lean();
-		const now = TZDate.tz(settings?.timezone || DEFAULT_SETTINGS.timezone);
-		schedule.lastWateredAt = new Date(now.getTime());
-		schedule.nextWateringAt = new Date(addDays(now, schedule.frequencyDays).getTime());
-		plant.snoozedUntil = null;
+		const form = await request.formData();
 
-		await plant.save();
+		const failure = await waterPlant(
+			user.id,
+			params.id,
+			form.get('progressPhoto'),
+			'manual'
+		);
+
+		if (failure) return failure;
+
+		redirect(303, `/plants/${params.id}`);
 	}
 };

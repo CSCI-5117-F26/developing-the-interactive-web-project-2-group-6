@@ -10,6 +10,7 @@
 	import Check from '@lucide/svelte/icons/check';
 
 	import GrowthGallery from '#lib/components/GrowthGallery.svelte';
+	import ProgressPhoto from '#lib/components/ProgressPhoto.svelte';
 
 	import type { PageProps } from './$types';
 
@@ -408,33 +409,41 @@
 			<form
 				method="POST"
 				action="?/water"
+				enctype="multipart/form-data"
+				class="flex flex-col gap-3"
 				use:enhance={() => {
 					saving = true;
 
 					return async ({ update }) => {
 						try {
-							await update();
+							await update({ reset: false });
 						} finally {
 							saving = false;
 						}
 					};
 				}}
 			>
+				{#if !plant.wateredToday}
+					<ProgressPhoto disabled={saving} referenceUrl={data.growthPhotos.at(-1)?.url || ''} />
+				{/if}
+
+				{#if form && 'error' in form && form.error}
+					<p class="text-sm text-red-700" role="alert">{form.error}</p>
+				{/if}
+
 				<button
 					type="submit"
 					disabled={saving || plant.wateredToday}
 					class="flex w-full cursor-pointer items-center justify-center gap-2
-						rounded-xl bg-main-700 px-4 py-3 text-sm font-bold text-white
-						transition hover:bg-main-800 active:scale-[0.98]
-						disabled:cursor-not-allowed disabled:opacity-60"
+			rounded-xl bg-main-700 px-4 py-3 text-sm font-bold text-white
+			transition hover:bg-main-800 active:scale-[0.98]
+			disabled:cursor-not-allowed disabled:opacity-60"
 				>
 					<Check size={18} />
 					{plant.wateredToday ? 'Watered today' : saving ? 'Saving...' : 'Mark as watered'}
 				</button>
 			</form>
 		</section>
-
-		
 
 		{#if plant.about}
 			<section class="{cardClass} flex flex-col gap-2">
