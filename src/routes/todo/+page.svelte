@@ -8,12 +8,14 @@
 	import Check from '@lucide/svelte/icons/check';
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 
+	import ProgressPhoto from '#lib/components/ProgressPhoto.svelte';
 	import mascot from '#lib/assets/rootine-mascot.webp';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
 
 	let currentPlant = $derived(data.queue[0]);
+	let submitting = $state(false);
 
 	let progressPercent = $derived(
 		data.totalTasks === 0
@@ -118,27 +120,66 @@
 
 				<!-- Watering controls -->
 				<div class="flex flex-col gap-2">
-					<form method="POST" action="?/water" use:enhance>
-						<input type="hidden" name="plantId" value={currentPlant.id} />
+					{#key currentPlant.id}
+						<form
+							method="POST"
+							action="?/water"
+							enctype="multipart/form-data"
+							class="flex flex-col gap-3"
+							use:enhance={() => {
+								submitting = true;
 
-						<button
-							class="flex w-full cursor-pointer items-center justify-center gap-2
-								rounded-xl bg-main-700 px-4 py-3 text-sm font-bold text-white
-								shadow-sm transition hover:bg-main-800 active:scale-[0.98]"
+								return async ({ update }) => {
+									try {
+										await update({ reset: false });
+									} finally {
+										submitting = false;
+									}
+								};
+							}}
 						>
-							<Check size={18} />
-							Mark as watered
-						</button>
-					</form>
+							<input type="hidden" name="plantId" value={currentPlant.id} />
 
-					<form method="POST" action="?/skip" use:enhance>
+							<ProgressPhoto disabled={submitting} />
+
+							<button
+								type="submit"
+								disabled={submitting}
+								class="flex w-full cursor-pointer items-center justify-center gap-2
+									rounded-xl bg-main-700 px-4 py-3 text-sm font-bold text-white
+									shadow-sm transition hover:bg-main-800 active:scale-[0.98]
+									disabled:cursor-not-allowed disabled:opacity-60"
+							>
+								<Check size={18} />
+								{submitting ? 'Saving...' : 'Mark as watered'}
+							</button>
+						</form>
+					{/key}
+
+					<form
+						method="POST"
+						action="?/skip"
+						use:enhance={() => {
+							submitting = true;
+
+							return async ({ update }) => {
+								try {
+									await update();
+								} finally {
+									submitting = false;
+								}
+							};
+						}}
+					>
 						<input type="hidden" name="plantId" value={currentPlant.id} />
 
 						<button
+							type="submit"
+							disabled={submitting}
 							class="flex w-full cursor-pointer items-center justify-center
 								gap-2 rounded-xl border border-main-200 px-4 py-3
 								text-sm font-semibold text-main-700 transition
-								hover:bg-main-50 active:scale-[0.98]"
+								hover:bg-main-50 active:scale-[0.98] disabled:opacity-60"
 						>
 							Skip for now
 							<ArrowRight size={16} />
@@ -190,7 +231,7 @@
 
 {#if form?.error}
 	<div
-		class="fixed right-4 left-4 mx-auto max-w-md rounded-xl border border-red-200
+		class="fixed right-4 left-4 z-40 mx-auto max-w-md rounded-xl border border-red-200
 			bg-red-50 p-3 text-sm text-red-800 shadow-md"
 		style="bottom: calc(5rem + env(safe-area-inset-bottom));"
 		role="alert"
