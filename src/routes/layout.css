@@ -21,17 +21,17 @@
 }
 
 :root {
-	--background: #e4e6ed;
+	--background: #eef4f3;
 }
 
 body {
 	@apply bg-background font-sans;
 }
 
-.app-content-with-nav {
-    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+h1, h2, h3 {
+	@apply font-heading;
 }
 
-h1, h2, h3 {
-    @apply font-heading;
+.app-content-with-nav {
+	padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
 }

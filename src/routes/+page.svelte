@@ -20,10 +20,10 @@
 	);
 </script>
 
-<main class="mx-auto flex max-w-md flex-col gap-6 p-4 text-green-950">
+<main class="mx-auto flex max-w-md flex-col gap-6 p-4 text-main-950">
 	<!-- Greeting -->
 	<section>
-		<h1 class="text-2xl font-bold tracking-tight">Hi, {firstName}!</h1>
+		<h1 class="text-2xl font-extrabold tracking-tight break-words">Hi, {firstName}!</h1>
 		<p class="mt-1 text-sm text-slate-600">Let's keep your plants growing.</p>
 	</section>
 
@@ -100,19 +100,20 @@
 	<section class="flex flex-col gap-3">
 		<div class="flex items-center justify-between gap-3">
 			<div>
-				<h2 class="text-lg font-bold">Your plants</h2>
+				<h2 class="text-lg font-extrabold tracking-tight">Your plants</h2>
 
 				<p class="text-xs text-slate-600">
-					{data.totalPlants}
-					{data.totalPlants === 1 ? 'plant' : 'plants'} in your collection
+					{data.totalPlants} {data.totalPlants === 1 ? 'plant' : 'plants'} in your collection
 				</p>
 			</div>
 
 			<a
 				href={resolve('/plants/manage')}
-				class="shrink-0 text-sm font-semibold text-green-700 hover:text-green-900"
+				class="flex shrink-0 items-center gap-1 text-sm font-semibold
+					text-main-700 transition hover:text-main-900"
 			>
-				View all &rarr;
+				View all
+				<ArrowRight size={16} />
 			</a>
 		</div>
 
@@ -121,8 +122,8 @@
 				{#each data.plants as plant (plant.id)}
 					<a
 						href={resolve('/plants/[id]', { id: plant.id })}
-						class="min-w-0 overflow-hidden rounded-xl bg-white shadow-sm
-							transition hover:shadow-md active:scale-[0.98]"
+						class="min-w-0 overflow-hidden rounded-2xl border border-main-200/70
+							bg-white shadow-sm transition hover:shadow-md active:scale-[0.98]"
 					>
 						{#if plant.imageUrl}
 							<img
@@ -132,8 +133,11 @@
 								loading="lazy"
 							/>
 						{:else}
-							<div class="flex aspect-[4/3] items-center justify-center bg-green-50">
-								<Leaf size={36} strokeWidth={1.5} class="text-green-400" />
+							<div
+								class="flex aspect-[4/3] items-center justify-center
+									bg-linear-to-br from-main-50 to-main-100"
+							>
+								<Leaf size={36} strokeWidth={1.5} class="text-main-500" />
 							</div>
 						{/if}
 
@@ -148,11 +152,11 @@
 
 							<span
 								class="mt-1 flex items-center gap-1.5 text-xs font-medium
-									{plant.needsWater ? 'text-green-700' : 'text-slate-600'}"
+									{plant.needsWater ? 'text-main-700' : 'text-slate-600'}"
 							>
 								<span
 									class="size-1.5 shrink-0 rounded-full
-										{plant.needsWater ? 'bg-main-500' : 'bg-green-500'}"
+										{plant.needsWater ? 'bg-main-500' : 'bg-emerald-500'}"
 								></span>
 
 								{plant.needsWater ? 'Needs watering' : 'Up to date'}
@@ -162,17 +166,25 @@
 				{/each}
 			</div>
 		{:else}
-			<div class="flex flex-col items-center gap-2 rounded-xl bg-white p-6 text-center shadow-sm">
-				<Leaf size={32} class="text-green-400" />
+			<div
+				class="flex flex-col items-center gap-2 rounded-2xl border border-main-200/70
+					bg-white p-6 text-center shadow-sm"
+			>
+				<Leaf size={32} class="text-main-500" />
+
 				<h3 class="font-bold">Your garden starts here</h3>
-				<p class="text-sm text-slate-600">Add your first plant to start tracking its care.</p>
+
+				<p class="text-sm text-slate-600">
+					Add your first plant to start tracking its care.
+				</p>
 			</div>
 		{/if}
 
 		<a
 			href={resolve('/plants/new')}
-			class="flex items-center justify-center gap-2 rounded-xl bg-white p-4
-				text-sm font-semibold text-green-900 shadow-sm transition hover:bg-green-50"
+			class="flex items-center justify-center gap-2 rounded-xl border border-dashed
+				border-main-400 bg-main-50 px-4 py-3 text-sm font-semibold text-main-700
+				transition hover:bg-main-100 active:scale-[0.98]"
 		>
 			<Plus size={18} />
 			Add a plant
