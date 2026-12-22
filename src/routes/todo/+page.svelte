@@ -69,12 +69,16 @@
 	<!-- Current plant -->
 	{#if currentPlant}
 		<section class="overflow-hidden rounded-2xl border border-main-200/70 bg-white shadow-sm">
-			<div class="aspect-[4/3] max-h-64 overflow-hidden bg-main-50">
+			<div class="relative aspect-[4/3] max-h-64 w-full overflow-hidden bg-main-50">
 				{#if currentPlant.imageUrl}
-					<img src={currentPlant.imageUrl} alt={currentPlant.name} class="size-full object-cover" />
+					<img
+						src={currentPlant.imageUrl}
+						alt={currentPlant.name}
+						class="absolute inset-0 size-full object-cover"
+					/>
 				{:else}
 					<div
-						class="flex size-full flex-col items-center justify-center gap-2
+						class="absolute inset-0 flex flex-col items-center justify-center gap-2
 							bg-linear-to-br from-main-50 to-main-100 text-main-500"
 					>
 						<Leaf size={48} strokeWidth={1.5} />

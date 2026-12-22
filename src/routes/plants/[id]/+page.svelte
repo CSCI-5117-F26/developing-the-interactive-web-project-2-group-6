@@ -38,8 +38,7 @@
 
 	const labelClass = 'text-sm font-semibold text-main-900';
 
-	const cardClass =
-		'rounded-2xl border border-main-200/70 bg-white p-4 shadow-sm';
+	const cardClass = 'rounded-2xl border border-main-200/70 bg-white p-4 shadow-sm';
 
 	function startEditing() {
 		name = plant.name;
@@ -218,8 +217,7 @@
 						bind:value={about}
 						maxlength="1000"
 						rows="4"
-						class="{inputClass} resize-y"
-					></textarea>
+						class="{inputClass} resize-y"></textarea>
 					{#if form?.errors?.about}
 						<p class="text-xs text-red-700" role="alert">{form.errors.about}</p>
 					{/if}
@@ -248,9 +246,7 @@
 
 				<div class="grid grid-cols-2 gap-3">
 					<div class="flex min-w-0 flex-col gap-1.5">
-						<label for="watering-frequency" class={labelClass}>
-							Water every (days)
-						</label>
+						<label for="watering-frequency" class={labelClass}> Water every (days) </label>
 						<input
 							id="watering-frequency"
 							type="number"
@@ -269,9 +265,7 @@
 					</div>
 
 					<div class="flex min-w-0 flex-col gap-1.5">
-						<label for="fertilizer-frequency" class={labelClass}>
-							Fertilize every (days)
-						</label>
+						<label for="fertilizer-frequency" class={labelClass}> Fertilize every (days) </label>
 						<input
 							id="fertilizer-frequency"
 							type="number"
@@ -318,17 +312,17 @@
 	{:else}
 		<!-- Plant overview -->
 		<section class="overflow-hidden rounded-2xl border border-main-200/70 bg-white shadow-sm">
-			<div class="aspect-[4/3] max-h-64 overflow-hidden bg-main-50">
+			<div class="relative aspect-[4/3] max-h-64 w-full overflow-hidden bg-main-50">
 				{#if plant.imageUrl}
 					<img
 						src={plant.imageUrl}
 						alt={plant.name}
-						class="size-full object-cover"
+						class="absolute inset-0 size-full object-cover"
 					/>
 				{:else}
 					<div
-						class="flex size-full flex-col items-center justify-center gap-2
-							bg-linear-to-br from-main-50 to-main-100 text-main-500"
+						class="absolute inset-0 flex flex-col items-center justify-center gap-2
+				bg-linear-to-br from-main-50 to-main-100 text-main-500"
 					>
 						<Leaf size={48} strokeWidth={1.5} />
 						<span class="text-sm text-main-700">No photo yet</span>
