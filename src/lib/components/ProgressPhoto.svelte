@@ -6,10 +6,16 @@
 
 	let {
 		disabled = false,
-		referenceUrl = ''
+		referenceUrl = '',
+		inputName = 'progressPhoto',
+		title = 'Growth photo',
+		readyMessage = 'Saved when you mark as watered.'
 	}: {
 		disabled?: boolean;
 		referenceUrl?: string | null;
+		inputName?: string;
+		title?: string;
+		readyMessage?: string;
 	} = $props();
 
 	let photoInput: HTMLInputElement;
@@ -190,31 +196,27 @@
 <input
 	bind:this={photoInput}
 	type="file"
-	name="progressPhoto"
+	name={inputName}
 	accept="image/jpeg,image/png,image/webp"
 	onchange={updatePreview}
 	{disabled}
 	class="hidden"
-	aria-label="Select progress photo"
+	aria-label={`Select ${title.toLowerCase()}`}
 />
 
 <div class="flex flex-col gap-3 rounded-xl border border-main-200 bg-main-50 p-3">
 	<div>
-		<h4 class="text-sm font-semibold text-main-900">Growth photo</h4>
+		<h4 class="text-sm font-semibold text-main-900">{title}</h4>
 		<p class="text-xs text-main-700">Optional</p>
 	</div>
 
 	{#if previewUrl}
 		<div class="flex items-center gap-3">
-			<img
-				src={previewUrl}
-				alt="Plant growth preview"
-				class="size-16 shrink-0 rounded-lg object-cover"
-			/>
+			<img src={previewUrl} alt="Plant preview" class="size-16 shrink-0 rounded-lg object-cover" />
 
 			<div class="min-w-0 flex-1">
 				<p class="text-sm font-semibold text-main-900">Photo ready</p>
-				<p class="text-xs text-main-700">Saved when you mark as watered.</p>
+				<p class="text-xs text-main-700">{readyMessage}</p>
 			</div>
 
 			<button
@@ -234,7 +236,6 @@
 			class="relative mx-auto aspect-[3/4] w-full max-w-sm
 				overflow-hidden rounded-xl bg-black"
 		>
-			<!-- svelte-ignore a11y_media_has_caption (Muted live camera preview) -->
 			<video
 				bind:this={videoElement}
 				autoplay

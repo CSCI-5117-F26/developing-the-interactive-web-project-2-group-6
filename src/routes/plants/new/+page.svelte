@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
-	import { onDestroy, untrack } from 'svelte';
+	import { untrack } from 'svelte';
 
 	import ArrowLeft from '@lucide/svelte/icons/arrow-left';
-	import Camera from '@lucide/svelte/icons/camera';
 	import Plus from '@lucide/svelte/icons/plus';
 	import ChevronRight from '@lucide/svelte/icons/chevron-right';
 
+	import ProgressPhoto from '#lib/components/ProgressPhoto.svelte';
 	import type { PageProps } from './$types';
 
 	let { form }: PageProps = $props();
@@ -43,26 +43,10 @@
 	let waterAmount = $state(initialValues?.waterAmount ?? '');
 	let location = $state(initialValues?.location ?? '');
 	let about = $state(initialValues?.about ?? '');
-	let imagePreviewUrl = $state('');
-	let imageInput = $state<HTMLInputElement>();
 	let light = $state(initialValues?.lightRequirement || 'bright_direct');
 	let wateringDays = $state(Number(initialValues?.wateringFrequencyDays) || 3);
 	let fertilizerDays = $state(Number(initialValues?.fertilizerFrequencyDays) || 7);
 	let submitting = $state(false);
-
-	function updateImagePreview(event: Event) {
-		const input = event.currentTarget;
-		if (!(input instanceof HTMLInputElement)) return;
-
-		if (imagePreviewUrl) URL.revokeObjectURL(imagePreviewUrl);
-
-		const image = input.files?.[0];
-		imagePreviewUrl = image ? URL.createObjectURL(image) : '';
-	}
-
-	onDestroy(() => {
-		if (imagePreviewUrl) URL.revokeObjectURL(imagePreviewUrl);
-	});
 
 	let picker = $state<null | 'watering' | 'fertilizer'>(null);
 	let pickerOptions = $derived(picker === 'watering' ? wateringOptions : fertilizerOptions);
@@ -109,69 +93,15 @@
 			};
 		}}
 	>
-		<!-- Plant photo -->
-		<section class="{cardClass} flex flex-col gap-3">
-			<h2 class="text-lg font-bold">Plant photo</h2>
-
-			<div
-				class="relative aspect-[4/3] max-h-64 w-full overflow-hidden rounded-xl
-					border border-dashed border-main-400 bg-main-50"
-			>
-				{#if imagePreviewUrl}
-					<img
-						src={imagePreviewUrl}
-						alt="Plant preview"
-						class="absolute inset-0 size-full object-cover"
-					/>
-				{/if}
-
-				<input
-					bind:this={imageInput}
-					id="plant-image"
-					type="file"
-					name="image"
-					accept="image/jpeg,image/png,image/webp"
-					onchange={updateImagePreview}
-					class="hidden"
-					aria-label="Upload plant photo"
-				/>
-
-				<button
-					type="button"
-					onclick={() => imageInput?.click()}
-					aria-label="Choose a plant photo"
-					aria-describedby={form?.errors?.image
-						? 'plant-image-help plant-image-error'
-						: 'plant-image-help'}
-					class="absolute inset-0 flex cursor-pointer flex-col items-center
-						justify-center gap-2 text-main-700 transition hover:bg-main-100/30
-						focus-visible:outline-2 focus-visible:outline-offset-[-4px]
-						focus-visible:outline-main-600"
-				>
-					<span class="rounded-2xl bg-white/95 p-3 shadow-sm">
-						<Camera size={28} strokeWidth={1.8} />
-					</span>
-
-					<span class="rounded-full bg-white/95 px-3 py-1.5 text-sm font-semibold">
-						{imagePreviewUrl ? 'Change photo' : 'Add a photo'}
-					</span>
-
-					{#if !imagePreviewUrl}
-						<span class="text-xs text-slate-600">Optional</span>
-					{/if}
-				</button>
-			</div>
-
-			<p id="plant-image-help" class="text-xs leading-relaxed text-slate-600">
-				JPG, PNG, or WebP up to 4 MB. Uploaded photos are public to anyone with their URL.
-			</p>
-
-			{#if form?.errors?.image}
-				<p id="plant-image-error" class="text-xs text-red-700" role="alert">
-					{form.errors.image}
-				</p>
-			{/if}
-		</section>
+		<ProgressPhoto
+			inputName="image"
+			title="Plant photo"
+			readyMessage="Saved when you add this plant."
+			disabled={submitting}
+		/>
+		{#if form?.errors?.image}
+			<p class="-mt-2 text-xs text-red-700" role="alert">{form.errors.image}</p>
+		{/if}
 
 		<!-- Plant information -->
 		<section class="{cardClass} flex flex-col gap-4">

@@ -10,7 +10,7 @@
 	"theme_color": "#1a4447",
 	"icons": [
 		{
-			"src": "/icon-512.png",
+			"src": "/rootine-icon-512.png",
 			"sizes": "512x512",
 			"type": "image/png",
 			"purpose": "any maskable"
