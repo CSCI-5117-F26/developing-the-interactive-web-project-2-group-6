@@ -2,14 +2,15 @@
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import './layout.css';
-	import favicon from '#lib/assets/favicon.svg';
+	import favicon from '#lib/assets/rootine-favicon.png';
 	import type { LayoutProps } from './$types';
 
 	let { children, data }: LayoutProps = $props();
 </script>
 
 <svelte:head>
-	<link rel="icon" href={favicon} />
+    <title>Rootine</title>
+    <link rel="icon" type="image/png" href={favicon} />
 </svelte:head>
 
 <div class:app-content-with-nav={data.user !== null}>
