@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+
 	const plantsNeedingWater = 3;
 
 	const quickLinks = [
@@ -7,18 +8,13 @@
 		{ label: 'Add Plant', href: '/plants/new' },
 		{ label: 'To-do List', href: '/todo' },
 		{ label: 'Profile', href: '/profile' }
-	];
+	] as const;
 </script>
 
 <main class="mx-auto flex max-w-md flex-col gap-5 p-4 text-green-950">
-	<header class="border-b border-green-200/70 pb-3">
-		<h1 class="text-2xl font-bold tracking-tight text-green-900">Rootine</h1>
-		<p class="text-sm text-green-700">A little care, every day.</p>
-	</header>
-
 	<section class="flex flex-col gap-3">
 		<div>
-			<h2 class="text-lg font-bold text-green-900">Today</h2>
+			<h1 class="text-2xl font-bold text-green-900">Today</h1>
 			<p class="text-sm text-green-700">Here is what your plants need.</p>
 		</div>
 
@@ -31,7 +27,7 @@
 			</div>
 
 			<a
-				href="/todo"
+				href={resolve('/todo')}
 				class="flex items-center justify-center gap-2 rounded-xl bg-green-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-green-700 active:translate-y-0.5"
 			>
 				<span>View To-do List</span>
@@ -46,7 +42,7 @@
 		<div class="grid grid-cols-2 gap-3">
 			{#each quickLinks as link (link.label)}
 				<a
-					href={link.href}
+					href={resolve(link.href)}
 					class="flex min-h-20 items-center justify-center rounded-xl bg-white p-4 text-center text-sm font-semibold text-green-900 shadow-sm transition hover:bg-green-50 active:translate-y-0.5"
 				>
 					{link.label}

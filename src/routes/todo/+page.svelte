@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import { resolve } from '$app/paths';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
@@ -12,15 +11,10 @@
 	);
 </script>
 
-<main class="mx-auto flex min-h-screen max-w-md flex-col text-green-950">
-	<header class="border-b border-green-200/70 px-4 py-4">
-		<a href={resolve('/')} class="text-2xl font-bold tracking-tight text-green-900">Rootine</a>
-		<p class="text-sm text-green-700">Consistency is the key to growth!</p>
-	</header>
-
+<main class="mx-auto flex max-w-md flex-col text-green-950">
 	<div class="flex flex-1 flex-col gap-4 p-4">
 		<div>
-			<h2 class="text-lg font-bold text-green-900">To-do</h2>
+			<h1 class="text-2xl font-bold text-green-900">Daily care</h1>
 			<p class="text-sm text-green-700">
 				{#if data.remainingCount > 0}
 					{data.remainingCount}
@@ -89,7 +83,7 @@
 		{/if}
 
 		<section class="flex flex-col gap-2 rounded-xl bg-white p-4 shadow-sm">
-			<div class="flex items-center justify-between text-sm">
+			<div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-sm">
 				<span class="font-semibold text-green-900">Today's progress</span>
 				<span class="font-medium text-green-700">
 					{data.completedCount} / {data.totalTasks} complete
@@ -113,7 +107,8 @@
 
 {#if form?.error}
 	<div
-		class="fixed right-4 bottom-20 left-4 mx-auto max-w-md rounded-xl bg-red-50 p-3 text-sm text-red-800 shadow"
+		class="fixed right-4 left-4 mx-auto max-w-md rounded-xl bg-red-50 p-3 text-sm text-red-800 shadow"
+		style="bottom: calc(5rem + env(safe-area-inset-bottom));"
 		role="alert"
 	>
 		{form.error}
