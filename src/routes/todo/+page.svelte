@@ -24,7 +24,10 @@
 	);
 </script>
 
-<main class="mx-auto flex max-w-md flex-col gap-4 p-4 text-main-950">
+<main
+	class="mx-auto flex max-w-md flex-col gap-4 p-4 text-main-950
+		sm:max-w-xl lg:max-w-3xl lg:px-6"
+>
 	<!-- Page heading -->
 	<section>
 		<h1 class="text-2xl font-extrabold tracking-tight">Daily care</h1>

@@ -230,7 +230,10 @@
 	{/if}
 
 	{#if cameraOpen}
-		<div class="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-black">
+		<div
+			class="relative mx-auto aspect-[3/4] w-full max-w-sm
+				overflow-hidden rounded-xl bg-black"
+		>
 			<!-- svelte-ignore a11y_media_has_caption (Muted live camera preview) -->
 			<video
 				bind:this={videoElement}
@@ -280,7 +283,8 @@
 				type="button"
 				onclick={capturePhoto}
 				disabled={!cameraReady || capturing || disabled}
-				class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-main-700 px-4 py-3 text-sm font-semibold text-white disabled:opacity-50"
+				class="flex flex-1 items-center justify-center gap-2 rounded-xl
+					bg-main-700 px-4 py-3 text-sm font-semibold text-white disabled:opacity-50"
 			>
 				<Camera size={18} />
 				{capturing ? 'Capturing...' : 'Capture photo'}
@@ -292,7 +296,9 @@
 				type="button"
 				onclick={openCamera}
 				{disabled}
-				class="flex items-center justify-center gap-2 rounded-xl bg-main-700 px-3 py-3 text-sm font-semibold text-white transition hover:bg-main-800 disabled:opacity-50"
+				class="flex items-center justify-center gap-2 rounded-xl
+					bg-main-700 px-3 py-3 text-sm font-semibold text-white
+					transition hover:bg-main-800 disabled:opacity-50"
 			>
 				<Camera size={18} />
 				{previewUrl ? 'Retake' : 'Open camera'}
@@ -302,7 +308,8 @@
 				type="button"
 				onclick={() => photoInput?.click()}
 				{disabled}
-				class="flex items-center justify-center gap-2 rounded-xl border border-main-200 bg-white px-3 py-3 text-sm font-semibold text-main-800"
+				class="flex items-center justify-center gap-2 rounded-xl
+					border border-main-200 bg-white px-3 py-3 text-sm font-semibold text-main-800"
 			>
 				<Upload size={16} />
 				Upload

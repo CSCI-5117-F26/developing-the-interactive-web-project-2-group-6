@@ -18,7 +18,10 @@
 	}
 </script>
 
-<main class="mx-auto flex max-w-md flex-col gap-4 p-4 text-main-950">
+<main
+	class="mx-auto flex max-w-md flex-col gap-4 p-4 text-main-950
+		sm:max-w-2xl lg:max-w-5xl lg:px-6"
+>
 	<!-- Page heading -->
 	<header class="flex flex-wrap items-center justify-between gap-3">
 		<div>
@@ -43,7 +46,7 @@
 
 	<!-- Plant collection -->
 	{#if data.plants.length > 0}
-		<ul class="flex flex-col gap-3">
+		<ul class="grid grid-cols-1 gap-3 sm:grid-cols-2">
 			{#each data.plants as plant (plant.id)}
 				<li>
 					<a
@@ -81,11 +84,7 @@
 
 							<div
 								class="mt-1 flex items-center gap-1 text-xs font-medium
-									{plant.daysLeft < 0
-										? 'text-red-700'
-										: plant.daysLeft === 0
-											? 'text-main-700'
-											: 'text-slate-600'}"
+									{plant.daysLeft < 0 ? 'text-red-700' : plant.daysLeft === 0 ? 'text-main-700' : 'text-slate-600'}"
 							>
 								<Droplet size={14} class="shrink-0" />
 								<span>{status(plant.daysLeft)}</span>

@@ -20,7 +20,10 @@
 	);
 </script>
 
-<main class="mx-auto flex max-w-md flex-col gap-6 p-4 text-main-950">
+<main
+	class="mx-auto flex max-w-md flex-col gap-6 p-4 text-main-950
+		sm:max-w-2xl lg:max-w-5xl lg:px-6"
+>
 	<!-- Greeting -->
 	<section>
 		<h1 class="text-2xl font-extrabold tracking-tight break-words">Hi, {firstName}!</h1>
@@ -103,7 +106,8 @@
 				<h2 class="text-lg font-extrabold tracking-tight">Your plants</h2>
 
 				<p class="text-xs text-slate-600">
-					{data.totalPlants} {data.totalPlants === 1 ? 'plant' : 'plants'} in your collection
+					{data.totalPlants}
+					{data.totalPlants === 1 ? 'plant' : 'plants'} in your collection
 				</p>
 			</div>
 
@@ -118,7 +122,7 @@
 		</div>
 
 		{#if data.plants.length > 0}
-			<div class="grid grid-cols-2 gap-3">
+			<div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
 				{#each data.plants as plant (plant.id)}
 					<a
 						href={resolve('/plants/[id]', { id: plant.id })}
@@ -174,9 +178,7 @@
 
 				<h3 class="font-bold">Your garden starts here</h3>
 
-				<p class="text-sm text-slate-600">
-					Add your first plant to start tracking its care.
-				</p>
+				<p class="text-sm text-slate-600">Add your first plant to start tracking its care.</p>
 			</div>
 		{/if}
 
