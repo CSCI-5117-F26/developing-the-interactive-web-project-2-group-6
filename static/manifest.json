@@ -1,0 +1,19 @@
+{
+	"id": "/",
+	"name": "Rootine",
+	"short_name": "Rootine",
+	"description": "A little care, every day.",
+	"start_url": "/",
+	"scope": "/",
+	"display": "standalone",
+	"background_color": "#e4e6ed",
+	"theme_color": "#1a4447",
+	"icons": [
+		{
+			"src": "/icon-512.png",
+			"sizes": "512x512",
+			"type": "image/png",
+			"purpose": "any maskable"
+		}
+	]
+}
