@@ -112,11 +112,6 @@
 			videoElement.srcObject = stream;
 			await videoElement.play();
 
-			if (request !== cameraRequest) return;
-
-			videoElement.srcObject = stream;
-			await videoElement.play();
-
 			if (request === cameraRequest) cameraReady = true;
 		} catch {
 			if (request !== cameraRequest) return;
