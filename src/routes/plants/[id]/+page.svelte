@@ -9,6 +9,8 @@
 	import Droplet from '@lucide/svelte/icons/droplet';
 	import Check from '@lucide/svelte/icons/check';
 
+	import GrowthGallery from '#lib/components/GrowthGallery.svelte';
+
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
@@ -432,6 +434,8 @@
 			</form>
 		</section>
 
+		
+
 		{#if plant.about}
 			<section class="{cardClass} flex flex-col gap-2">
 				<h2 class="text-lg font-bold">About this plant</h2>
@@ -441,5 +445,7 @@
 				</p>
 			</section>
 		{/if}
+
+		<GrowthGallery photos={data.growthPhotos} />
 	{/if}
 </main>

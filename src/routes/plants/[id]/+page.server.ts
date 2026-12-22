@@ -25,20 +25,52 @@ function parseDays(value: string) {
 
 export const load: PageServerLoad = async ({ params }) => {
 	const user = requireLogin();
+
+	if (!isValidObjectId(params.id)) error(404, 'Plant not found');
+
 	const [plant, settings] = await Promise.all([
 		Plant.findOne({ _id: params.id, userId: user.id }),
 		UserSettings.findOne({ userId: user.id }).lean()
 	]);
-	if (!plant) error(404, 'Plant not found');
-	const schedule = plant.wateringSchedule!;
 
+	if (!plant) error(404, 'Plant not found');
+
+	const schedule = plant.wateringSchedule!;
 	const timezone = settings?.timezone || DEFAULT_SETTINGS.timezone;
 	const now = TZDate.tz(timezone);
-	const last = schedule.lastWateredAt ? new TZDate(schedule.lastWateredAt, timezone) : null;
+	const last = schedule.lastWateredAt
+		? new TZDate(schedule.lastWateredAt, timezone)
+		: null;
 	const next = new TZDate(schedule.nextWateringAt, timezone);
+
+	const photoLogs = await CareLog.find({
+		userId: user.id,
+		plantId: plant._id,
+		actionType: 'watered',
+		progressPhotoUrl: { $type: 'string', $ne: '' }
+	})
+		.sort({ completedAt: 1, _id: 1 })
+		.select('progressPhotoUrl completedAt')
+		.lean();
+
+	const growthPhotos = photoLogs.map((log) => ({
+		id: log._id.toString(),
+		url: log.progressPhotoUrl ?? '',
+		date: format(new TZDate(log.completedAt, timezone), DATE_FORMAT)
+	}));
+
+	// Include the original plant photo as a starting point.
+	if (plant.imageUrl) {
+		growthPhotos.unshift({
+			id: `${plant._id}-original`,
+			url: plant.imageUrl,
+			date: 'Original'
+		});
+	}
 
 	return {
 		user,
+		growthPhotos,
 		plant: {
 			name: plant.name,
 			species: plant.species ?? '',
