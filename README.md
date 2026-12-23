@@ -6,7 +6,7 @@ CSCI 5117, Fall 2026, [assignment description](https://canvas.umn.edu/courses/57
 
 * Team Name: Team Rocket 🚀
 * App Name: Rootine
-* App Link: https://developing-the-interactive-web-proj-dun.vercel.app
+* App Link: https://developing-the-interactive-web-proj-one.vercel.app/
 
 ### Students
 
